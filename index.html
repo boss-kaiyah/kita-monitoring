@@ -25,25 +25,31 @@ label.small{font-weight:bold;font-size:14px;display:block;margin-top:12px}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 th,td{border:1px solid #333;padding:8px 4px;text-align:center}
 th{background:#eee}
-.excel{background:#1976d2;color:#fff;border:none;padding:13px;border-radius:8px;width:100%;font-weight:bold;margin-top:12px}
-.excel:disabled{background:#aaa;color:#eee}
+.viewBtn{background:#1976d2;color:#fff;border:none;padding:13px;border-radius:8px;width:100%;font-weight:bold;margin-top:12px;font-size:15px}
+.viewBtn:disabled{background:#aaa;color:#eee}
+.backBtn{background:#333;color:#fff;border:none;padding:11px;border-radius:8px;width:100%;font-weight:bold;margin-top:10px}
 .del{color:red;border:none;background:none;font-size:16px}
 .smallBtn{padding:9px 12px;border-radius:6px;border:1px solid #999;background:#fff;font-weight:bold;font-size:12px}
 .breakBtn{background:#ff9800;color:#fff;border:none;padding:12px;border-radius:8px;width:100%;font-weight:bold;margin-top:8px;font-size:15px}
 .breakBtn:disabled{background:#aaa}
 .lock{font-size:12px;color:#d32f2f;text-align:center;font-weight:bold;margin-top:6px}
 .notify{background:#ffebee;border:2px solid #d32f2f;border-radius:8px;padding:12px;text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px;display:none;font-size:15px}
+.page{display:none}.page.active{display:block}
+.xlTable th{background:#1976d2;color:#fff;font-size:12px}
+.xlTable td{font-size:12px}
+.filterRow{display:flex;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
-<div class="box">
+
+<!-- PAGE 1: MAIN - TIME IN / ADD -->
+<div class="box page active" id="pageMain">
 <h1>KITA MONITORING</h1>
 <div class="top">
 <div>EXPENSE<br><span class="red" id="expTotal">₱0.00</span></div>
 <div>INCOME<br><span class="green" id="incTotal">₱0.00</span></div>
 <div>TOTAL<br><span id="netTotal">₱0.00</span></div>
 </div>
-
 <label class="small">START WORKING: DATE & TIME - TIME IN MO</label>
 <input type="datetime-local" id="startTime" onchange="saveShift()">
 <label class="small">END WORKING: TIME OUT MO</label>
@@ -51,26 +57,89 @@ th{background:#eee}
 <div class="live" id="liveBox">🔒 HINDI KA PA NAKA TIME-IN, PAREKOY.</div>
 <div id="notifyBox" class="notify">😴 PAREKOY, 5 HOURS KA NA! PAHINGA KA MUNA BOSS!</div>
 <div id="lockMsg" class="lock">⛔ Naka-lock lahat. Mag TIME-IN ka muna.</div>
-
 <div style="display:flex;gap:8px;margin-top:8px;justify-content:center">
 <button class="smallBtn" onclick="startNow()">▶ START NOW</button>
 <button class="smallBtn" onclick="endNow()">⏹ END NOW</button>
 <button class="smallBtn" style="color:red" onclick="clearShift()">🗑 NEW SHIFT</button>
 </div>
-
 <button class="breakBtn" id="btnBreak" onclick="toggleBreak()">☕ BREAK - PAHINGA MUNA</button>
 <div id="breakInfo" style="text-align:center;font-size:12px;color:#e65100;font-weight:bold;margin-top:4px;display:none"></div>
-
-<!-- ITO NA LANG MATITIRA PAREKOY - KITA AT GASTOS LANG -->
 <div class="row"><label>KITA</label><select id="kitaApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select><button class="add" id="btnKita" onclick="quickAdd('income')">ADD</button></div>
 <div class="row"><label>GASTOS</label><select id="gastosApp"><option>Gas ⛽</option><option>Pagkain 🍔</option><option>Load 📱</option><option>Bills 🧾</option></select><button class="add" id="btnGastos" onclick="quickAdd('expense')">ADD</button></div>
-
 <table><tr><th>DATA</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbody"></tbody></table>
-<button class="excel" id="btnExcel" onclick="exportExcel()">📗 EXPORT TO EXCEL</button>
+<button class="viewBtn" id="btnView" onclick="openDataPage()">📊 VIEW DATA</button>
 </div>
+
+<!-- PAGE 2: VIEW DATA - PARANG EXCEL -->
+<div class="box page" id="pageData">
+<h1>📊 VIEW DATA</h1>
+<p style="text-align:center;font-size:13px;color:#666">Parang Excel na logbook mo, parekoy.</p>
+<div class="top" style="margin-top:10px">
+<div>EXPENSE<br><span class="red" id="expTotal2">₱0.00</span></div>
+<div>INCOME<br><span class="green" id="incTotal2">₱0.00</span></div>
+<div>TOTAL<br><span id="netTotal2">₱0.00</span></div>
+</div>
+<div class="filterRow">
+<select id="filterType" onchange="showDataPage()"><option value="all">Lahat</option><option value="income">Kita lang</option><option value="expense">Gastos lang</option></select>
+<input type="date" id="filterDate" onchange="showDataPage()">
+</div>
+<div style="overflow-x:auto">
+<table class="xlTable"><tr><th>PETSA</th><th>APP / DATA</th><th>TYPE</th><th>KITA</th><th>GASTOS</th><th>START</th><th>END</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbodyData"></tbody></table>
+</div>
+<p id="emptyData" style="text-align:center;padding:20px;color:#888">Wala pang data, parekoy. Mag TIME-IN ka muna at mag-ADD.</p>
+<button class="viewBtn" style="background:#2e7d32" onclick="downloadCSV()">⬇ DOWNLOAD EXCEL / CSV</button>
+<button class="backBtn" onclick="backToMain()">⬅ BALIK SA MAIN</button>
+</div>
+
 <script>
 let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]');
 let notifiedAt=parseInt(localStorage.getItem('bossNotified')||'0');
+// PAGE SWITCH
+function openDataPage(){
+document.getElementById('pageMain').classList.remove('active');
+document.getElementById('pageData').classList.add('active');
+showDataPage();
+window.scrollTo(0,0);
+}
+function backToMain(){
+document.getElementById('pageData').classList.remove('active');
+document.getElementById('pageMain').classList.add('active');
+show();
+window.scrollTo(0,0);
+}
+function showDataPage(){
+let type=document.getElementById('filterType').value;
+let date=document.getElementById('filterDate').value;
+let filtered=data.filter(x=>{
+if(type!='all' && x.type!=type) return false;
+if(date && x.date!=date) return false;
+return true;
+});
+let inc=filtered.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
+let exp=filtered.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
+let net=inc-exp;
+document.getElementById('expTotal2').innerText='₱'+exp.toFixed(2);
+document.getElementById('incTotal2').innerText='₱'+inc.toFixed(2);
+let netEl=document.getElementById('netTotal2');
+netEl.innerText='₱'+net.toFixed(2);
+netEl.style.color=net<0?'#d32f2f':'#2e7d32';
+let h='';
+filtered.slice().reverse().forEach((x)=>{
+let ri=data.indexOf(x);
+let startTxt=x.start?new Date(x.start).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'-';
+let endTxt=x.end?new Date(x.end).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'-';
+h+=`<tr><td>${x.date}</td><td>${x.app}</td><td>${x.type=='income'?'KITA':'GASTOS'}</td><td style="color:green;font-weight:bold">${x.type=='income'?'₱'+x.amount.toFixed(2):'-'}</td><td style="color:red;font-weight:bold">${x.type=='expense'?'₱'+x.amount.toFixed(2):'-'}</td><td>${startTxt}</td><td>${endTxt}</td><td>${x.hours} hrs</td><td><button class="del" onclick="delFromData(${ri})">✕</button></td></tr>`;
+});
+document.getElementById('tbodyData').innerHTML=h;
+document.getElementById('emptyData').style.display=filtered.length?'none':'block';
+}
+function delFromData(i){if(confirm('Burahin mo ba to, parekoy?')){data.splice(i,1);save();showDataPage();}}
+function downloadCSV(){
+if(!data.length) return alert('Wala pang data, parekoy!');
+let csv="Petsa,App,Type,Kita,Gastos,Start,End,Hour Consume,Note\n";
+data.forEach(x=>{csv+=`${x.date},${x.app},${x.type},${x.type=='income'?x.amount:0},${x.type=='expense'?x.amount:0},${x.start||''},${x.end||''},${x.hours},${x.note||''}\n`;});
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Kita-Monitoring-Boss-Kaiyah.csv';a.click();
+}
 function saveShift(){
 localStorage.setItem('bossShift',JSON.stringify({start:document.getElementById('startTime').value,end:document.getElementById('endTime').value,breakStart:localStorage.getItem('bossBreakStart')||'',totalBreak:localStorage.getItem('bossTotalBreak')||'0'}));
 updateLock(); updateLive();
@@ -110,7 +179,7 @@ let start=document.getElementById('startTime').value;
 let end=document.getElementById('endTime').value;
 let onBreak=isOnBreak();
 let isWorking = start && !end && !onBreak;
-let btns=['btnKita','btnGastos','btnExcel'];
+let btns=['btnKita','btnGastos'];
 btns.forEach(id=>{document.getElementById(id).disabled=!isWorking;});
 let breakBtn=document.getElementById('btnBreak');
 breakBtn.disabled = !start || !!end;
@@ -140,15 +209,14 @@ let now=new Date(); now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
 document.getElementById('endTime').value=now.toISOString().slice(0,16);
 saveShift();
 }
-// NEW SHIFT = BALIK SA ZERO LAHAT PAREKOY
 function clearShift(){
-if(!confirm('Mag NEW SHIFT na tayo, parekoy? Babalik sa ZERO yung INCOME, EXPENSE, TOTAL at TABLE. Sigurado ka?')) return;
-data=[]; // burahin lahat ng kita/gastos
+if(!confirm('Mag NEW SHIFT na tayo, parekoy? Babalik sa ZERO yung INCOME, EXPENSE, TOTAL at TABLE.')) return;
+data=[];
 localStorage.setItem('bossKaiyahV3', JSON.stringify(data));
 localStorage.removeItem('bossShift'); localStorage.removeItem('bossBreakStart'); localStorage.setItem('bossTotalBreak','0'); localStorage.setItem('bossNotified','0'); notifiedAt=0;
 document.getElementById('startTime').value=''; document.getElementById('endTime').value='';
 saveShift(); show();
-alert('Bagong shift na, parekoy! Naka-ZERO na lahat. Good luck!');
+alert('Bagong shift na, parekoy! Naka-ZERO na lahat.');
 }
 function getAutoHours(){
 let s=document.getElementById('startTime').value;
@@ -216,16 +284,7 @@ h+=`<tr><td>${x.app}<br><small>${x.date}</small></td><td style="color:${x.type==
 });
 document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data, parekoy. Mag TIME-IN ka na.</td></tr>';
 }
-function exportExcel(){
-let start=document.getElementById('startTime').value; let end=document.getElementById('endTime').value;
-if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
-if(end) return alert('Naka TIME-OUT ka na, parekoy!');
-if(isOnBreak()) return alert('Naka-BREAK ka, parekoy!');
-if(!data.length) return alert('Wala pang data, parekoy!');
-let csv="Petsa,App,Type,Kita,Gastos,Start,End,Hour Consume,Note\n";
-data.forEach(x=>{csv+=`${x.date},${x.app},${x.type},${x.type=='income'?x.amount:0},${x.type=='expense'?x.amount:0},${x.start||''},${x.end||''},${x.hours},${x.note||''}\n`;});
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Kita-Monitoring-Boss-Kaiyah.csv';a.click();
-}
+function exportExcel(){ openDataPage(); }
 loadShift(); show(); updateLock(); updateLive();
 </script>
 </body>
