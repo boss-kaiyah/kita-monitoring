@@ -35,14 +35,19 @@ th{background:#eee}
 .lock{font-size:12px;color:#d32f2f;text-align:center;font-weight:bold;margin-top:6px}
 .notify{background:#ffebee;border:2px solid #d32f2f;border-radius:8px;padding:12px;text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px;display:none;font-size:15px}
 .page{display:none}.page.active{display:block}
-.xlTable th{background:#1976d2;color:#fff;font-size:12px}
+.acc{background:#f9f9f9;border:2px solid #333;border-radius:8px;padding:10px;margin-top:10px}
+.accRow{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px dashed #ccc;font-size:14px}
+.accRow:last-child{border-bottom:none}
+.accRow.total{background:#e8f5e9;font-weight:bold;font-size:16px;border:1px solid #2e7d32;border-radius:6px;margin-top:6px}
+.accRow.total.neg{background:#ffebee;border-color:#d32f2f}
+.xlTable th{background:#1976d2;color:#fff;font-size:11px}
 .xlTable td{font-size:12px}
 .filterRow{display:flex;gap:8px;margin-top:10px}
 </style>
 </head>
 <body>
 
-<!-- PAGE 1: MAIN - TIME IN / ADD -->
+<!-- PAGE 1: MAIN -->
 <div class="box page active" id="pageMain">
 <h1>KITA MONITORING</h1>
 <div class="top">
@@ -70,31 +75,46 @@ th{background:#eee}
 <button class="viewBtn" id="btnView" onclick="openDataPage()">📊 VIEW DATA</button>
 </div>
 
-<!-- PAGE 2: VIEW DATA - PARANG EXCEL -->
+<!-- PAGE 2: VIEW DATA - ACCOUNTING NA -->
 <div class="box page" id="pageData">
 <h1>📊 VIEW DATA</h1>
-<p style="text-align:center;font-size:13px;color:#666">Parang Excel na logbook mo, parekoy.</p>
-<div class="top" style="margin-top:10px">
-<div>EXPENSE<br><span class="red" id="expTotal2">₱0.00</span></div>
-<div>INCOME<br><span class="green" id="incTotal2">₱0.00</span></div>
-<div>TOTAL<br><span id="netTotal2">₱0.00</span></div>
+<p style="text-align:center;font-size:13px;color:#666">Accounting Summary mo, parekoy. Nakaayos na.</p>
+
+<!-- ACCOUNTING SUMMARY -->
+<div class="acc">
+<div style="text-align:center;font-weight:bold;margin-bottom:6px">📒 ACCOUNTING SUMMARY</div>
+<div class="accRow"><span>💰 Total Kita (Income)</span><b style="color:#2e7d32" id="accInc">₱0.00</b></div>
+<div class="accRow"><span>💸 Total Gastos (Expenses)</span><b style="color:#d32f2f" id="accExp">₱0.00</b></div>
+<div class="accRow"><span>⏱️ Total Work Hours</span><b id="accHours">0.00 hrs</b></div>
+<div class="accRow"><span>📦 Bilang ng Transaksyon</span><b id="accCount">0</b></div>
+<div class="accRow total" id="accTotalRow"><span>💵 NATIRA SA IYO (Balance)</span><b id="accNet">₱0.00</b></div>
+<div id="accMsg" style="text-align:center;font-size:12px;margin-top:6px;color:#666"></div>
 </div>
+
 <div class="filterRow">
 <select id="filterType" onchange="showDataPage()"><option value="all">Lahat</option><option value="income">Kita lang</option><option value="expense">Gastos lang</option></select>
 <input type="date" id="filterDate" onchange="showDataPage()">
 </div>
+
 <div style="overflow-x:auto">
-<table class="xlTable"><tr><th>PETSA</th><th>APP / DATA</th><th>TYPE</th><th>KITA</th><th>GASTOS</th><th>START</th><th>END</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbodyData"></tbody></table>
+<table class="xlTable"><tr><th>PETSA</th><th>APP / DATA</th><th>KITA</th><th>GASTOS</th><th>NATIRA / BALANCE</th><th>HOURS</th><th></th></tr><tbody id="tbodyData"></tbody></table>
 </div>
 <p id="emptyData" style="text-align:center;padding:20px;color:#888">Wala pang data, parekoy. Mag TIME-IN ka muna at mag-ADD.</p>
-<button class="viewBtn" style="background:#2e7d32" onclick="downloadCSV()">⬇ DOWNLOAD EXCEL / CSV</button>
+
+<!-- TOTAL SA BABA NG TABLE - PARA KITANG-KITA SA EXCEL -->
+<div class="acc" id="bottomTotal">
+<div class="accRow"><span>TOTAL KITA</span><b style="color:#2e7d32" id="accInc2">₱0.00</b></div>
+<div class="accRow"><span>TOTAL GASTOS</span><b style="color:#d32f2f" id="accExp2">₱0.00</b></div>
+<div class="accRow total" id="accTotalRow2"><span>NATIRA</span><b id="accNet2">₱0.00</b></div>
+</div>
+
+<button class="viewBtn" style="background:#2e7d32" onclick="downloadCSV()">⬇ DOWNLOAD EXCEL / CSV - MAY TOTAL NA</button>
 <button class="backBtn" onclick="backToMain()">⬅ BALIK SA MAIN</button>
 </div>
 
 <script>
 let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]');
 let notifiedAt=parseInt(localStorage.getItem('bossNotified')||'0');
-// PAGE SWITCH
 function openDataPage(){
 document.getElementById('pageMain').classList.remove('active');
 document.getElementById('pageData').classList.add('active');
@@ -118,17 +138,26 @@ return true;
 let inc=filtered.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
 let exp=filtered.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
 let net=inc-exp;
-document.getElementById('expTotal2').innerText='₱'+exp.toFixed(2);
-document.getElementById('incTotal2').innerText='₱'+inc.toFixed(2);
-let netEl=document.getElementById('netTotal2');
-netEl.innerText='₱'+net.toFixed(2);
-netEl.style.color=net<0?'#d32f2f':'#2e7d32';
+let hours=filtered.reduce((s,x)=>s+parseFloat(x.hours||0),0);
+// ACCOUNTING SUMMARY - TAAS AT BABA
+['accInc','accInc2'].forEach(id=>document.getElementById(id).innerText='₱'+inc.toFixed(2));
+['accExp','accExp2'].forEach(id=>document.getElementById(id).innerText='₱'+exp.toFixed(2));
+['accNet','accNet2'].forEach(id=>{
+let el=document.getElementById(id);
+el.innerText='₱'+net.toFixed(2);
+el.style.color=net<0?'#d32f2f':'#2e7d32';
+});
+document.getElementById('accHours').innerText=hours.toFixed(2)+' hrs';
+document.getElementById('accCount').innerText=filtered.length+' na transaksyon';
+document.getElementById('accTotalRow').className='accRow total'+(net<0?' neg':'');
+document.getElementById('accTotalRow2').className='accRow total'+(net<0?' neg':'');
+document.getElementById('accMsg').innerText=net>=0?('Ayos parekoy! Kumita ka ng ₱'+net.toFixed(2)+' ngayong shift.') : ('Parekoy, lugi ka ng ₱'+Math.abs(net).toFixed(2)+' ngayon. Bawi bukas!');
+// RUNNING BALANCE - parang accounting ledger
+let bal=0;
 let h='';
-filtered.slice().reverse().forEach((x)=>{
-let ri=data.indexOf(x);
-let startTxt=x.start?new Date(x.start).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'-';
-let endTxt=x.end?new Date(x.end).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'-';
-h+=`<tr><td>${x.date}</td><td>${x.app}</td><td>${x.type=='income'?'KITA':'GASTOS'}</td><td style="color:green;font-weight:bold">${x.type=='income'?'₱'+x.amount.toFixed(2):'-'}</td><td style="color:red;font-weight:bold">${x.type=='expense'?'₱'+x.amount.toFixed(2):'-'}</td><td>${startTxt}</td><td>${endTxt}</td><td>${x.hours} hrs</td><td><button class="del" onclick="delFromData(${ri})">✕</button></td></tr>`;
+filtered.slice().forEach((x)=>{
+if(x.type=='income') bal+=x.amount; else bal-=x.amount;
+h+=`<tr><td>${x.date}</td><td>${x.app}</td><td style="color:green;font-weight:bold">${x.type=='income'?'₱'+x.amount.toFixed(2):'-'}</td><td style="color:red;font-weight:bold">${x.type=='expense'?'₱'+x.amount.toFixed(2):'-'}</td><td style="font-weight:bold;color:${bal<0?'#d32f2f':'#2e7d32'}">₱${bal.toFixed(2)}</td><td>${x.hours} hrs</td><td><button class="del" onclick="delFromData(${data.indexOf(x)})">✕</button></td></tr>`;
 });
 document.getElementById('tbodyData').innerHTML=h;
 document.getElementById('emptyData').style.display=filtered.length?'none':'block';
@@ -136,9 +165,21 @@ document.getElementById('emptyData').style.display=filtered.length?'none':'block
 function delFromData(i){if(confirm('Burahin mo ba to, parekoy?')){data.splice(i,1);save();showDataPage();}}
 function downloadCSV(){
 if(!data.length) return alert('Wala pang data, parekoy!');
-let csv="Petsa,App,Type,Kita,Gastos,Start,End,Hour Consume,Note\n";
-data.forEach(x=>{csv+=`${x.date},${x.app},${x.type},${x.type=='income'?x.amount:0},${x.type=='expense'?x.amount:0},${x.start||''},${x.end||''},${x.hours},${x.note||''}\n`;});
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Kita-Monitoring-Boss-Kaiyah.csv';a.click();
+let inc=data.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
+let exp=data.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
+let net=inc-exp;
+let csv="KITA MONITORING - ACCOUNTING SUMMARY\n";
+csv+="TOTAL KITA,"+inc.toFixed(2)+"\n";
+csv+="TOTAL GASTOS,"+exp.toFixed(2)+"\n";
+csv+="NATIRA / BALANCE,"+net.toFixed(2)+"\n\n";
+csv+="Petsa,App,Type,Kita,Gastos,Natira / Balance,Start,End,Hour Consume,Note\n";
+let bal=0;
+data.forEach(x=>{
+if(x.type=='income') bal+=x.amount; else bal-=x.amount;
+csv+=`${x.date},${x.app},${x.type},${x.type=='income'?x.amount:0},${x.type=='expense'?x.amount:0},${bal.toFixed(2)},${x.start||''},${x.end||''},${x.hours},${x.note||''}\n`;
+});
+csv+=`\nTOTAL KITA,${inc.toFixed(2)}\nTOTAL GASTOS,${exp.toFixed(2)}\nNATIRA,${net.toFixed(2)}\n`;
+let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Kita-Monitoring-Accounting.csv';a.click();
 }
 function saveShift(){
 localStorage.setItem('bossShift',JSON.stringify({start:document.getElementById('startTime').value,end:document.getElementById('endTime').value,breakStart:localStorage.getItem('bossBreakStart')||'',totalBreak:localStorage.getItem('bossTotalBreak')||'0'}));
@@ -284,7 +325,6 @@ h+=`<tr><td>${x.app}<br><small>${x.date}</small></td><td style="color:${x.type==
 });
 document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data, parekoy. Mag TIME-IN ka na.</td></tr>';
 }
-function exportExcel(){ openDataPage(); }
 loadShift(); show(); updateLock(); updateLive();
 </script>
 </body>
