@@ -9,7 +9,7 @@
 body{background:#f5f5f5;padding:12px}
 .box{background:#fff;border:2px solid #333;border-radius:8px;padding:14px;max-width:480px;margin:auto}
 .boxWide{max-width:900px}
-h1{text-align:center;font-size:22px;margin-bottom:12px}
+h1{text-align:center;font-size:22px;margin-bottom:8px}
 .top{display:flex;justify-content:space-between;text-align:center;font-weight:bold;font-size:13px;border-bottom:1px solid #ddd;padding-bottom:10px}
 .top span{display:block;font-size:16px;margin-top:4px}
 .red{color:#d32f2f}.green{color:#2e7d32}
@@ -48,20 +48,36 @@ th{background:#eee}
 .kitaTotal{background:#e8f5e9;font-weight:bold}
 .gastosTotal{background:#ffebee;font-weight:bold}
 .archiveNote{background:#e3f2fd;border:1px solid #1976d2;border-radius:6px;padding:8px;text-align:center;font-size:12px;font-weight:bold;color:#0d47a1;margin-top:8px}
+/* TARGET - GALING SA DRAWING MO PAREKOY */
+.targetBox{background:#e3f2fd;border:2px solid #1976d2;border-radius:8px;padding:10px;margin-top:10px}
+.targetRow{display:flex;gap:8px;align-items:center}
+.targetRow label{font-weight:bold;white-space:nowrap}
+.targetRow input{flex:1}
+.progress{height:18px;background:#ddd;border-radius:10px;overflow:hidden;margin-top:8px;border:1px solid #999}
+.progressFill{height:100%;background:#2e7d32;width:0%;transition:width 0.3s;text-align:center;color:#fff;font-size:12px;font-weight:bold;line-height:18px}
 @media(max-width:650px){.twoCols{flex-direction:column}}
 </style>
 </head>
 <body>
 
-<!-- PAGE 1: MAIN - CURRENT SHIFT LANG -->
+<!-- PAGE 1: MAIN -->
 <div class="box page active" id="pageMain">
 <h1>KITA MONITORING</h1>
-<div class="top">
+
+<!-- TARGET - TULAD NG DRAWING MO PAREKOY -->
+<div class="targetBox">
+<div class="targetRow"><label>🎯 TARGET:</label><input type="number" id="targetInput" placeholder="Ex: 1500" onchange="saveTarget()"><span style="font-weight:bold">/ day</span></div>
+<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:bold"><span>🎯 Target: <span id="targetShow">₱0 / day</span></span><span>📊 Current Result: <span id="currentShow">₱0</span></span></div>
+<div class="progress"><div class="progressFill" id="progressFill">0%</div></div>
+<div id="targetMsg" style="text-align:center;font-size:12px;font-weight:bold;margin-top:6px;color:#1976d2">Mag-set ka ng target mo, parekoy!</div>
+</div>
+
+<div class="top" style="margin-top:10px">
 <div>EXPENSE<br><span class="red" id="expTotal">₱0.00</span></div>
 <div>INCOME<br><span class="green" id="incTotal">₱0.00</span></div>
 <div>TOTAL<br><span id="netTotal">₱0.00</span></div>
 </div>
-<p style="text-align:center;font-size:11px;color:#666;margin-top:4px">Ito yung CURRENT SHIFT mo lang, parekoy. Pag nag NEW SHIFT ka, mag-ZERO to pero HINDI mabubura yung ARCHIVE mo.</p>
+<p style="text-align:center;font-size:11px;color:#666;margin-top:4px">Current Shift lang to, parekoy. Yung Archive mo sa View Data, hindi nabubura.</p>
 <label class="small">START WORKING: DATE & TIME - TIME IN MO</label>
 <input type="datetime-local" id="startTime" onchange="saveShift()">
 <label class="small">END WORKING: TIME OUT MO</label>
@@ -82,12 +98,11 @@ th{background:#eee}
 <button class="viewBtn" id="btnView" onclick="openDataPage()">📊 VIEW DATA - ARCHIVE / HISTORY</button>
 </div>
 
-<!-- PAGE 2: VIEW DATA - ARCHIVE, HINDI NABUBURA -->
+<!-- PAGE 2: VIEW DATA - ARCHIVE -->
 <div class="box page boxWide" id="pageData">
 <h1>📊 VIEW DATA</h1>
 <p style="text-align:center;font-size:13px;color:#666">Archive / Transaction History mo, parekoy. Pangmatagalan to.</p>
-<div class="archiveNote">🔒 ARCHIVE TO PAREKOY - HINDI ITO NABUBURA! Kahit mag NEW SHIFT ka, kahit mag-refresh ka, nandito pa rin lahat. Ito yung basehan mo kung magkano kinita mo sa isang araw, linggo, buwan, taon.</div>
-
+<div class="archiveNote">🔒 ARCHIVE TO PAREKOY - HINDI ITO NABUBURA! Kahit mag NEW SHIFT ka, kahit mag-refresh ka, nandito pa rin lahat.</div>
 <div class="acc">
 <div style="text-align:center;font-weight:bold;margin-bottom:6px">🟨 ACCOUNTING SUMMARY - LAHAT NG NAIPON MONG HISTORY</div>
 <div class="accRow"><span>💰 Total Kita (Income) - Lahat</span><b style="color:#2e7d32" id="accInc">₱0.00</b></div>
@@ -98,12 +113,10 @@ th{background:#eee}
 <div class="accRow total" id="accTotalRow"><span>💵 NATIRA SA IYO (Balance) - Lahat</span><b id="accNet">₱0.00</b></div>
 <div id="accMsg" style="text-align:center;font-size:12px;margin-top:6px;color:#666"></div>
 </div>
-
 <div class="filterRow">
 <select id="filterType" onchange="showDataPage()"><option value="all">Lahat</option><option value="income">Kita lang</option><option value="expense">Gastos lang</option></select>
 <input type="date" id="filterDate" onchange="showDataPage()">
 </div>
-
 <div class="twoCols">
 <div>
 <h3 style="text-align:center;color:#2e7d32;margin-top:10px">💰 KITA - HISTORY</h3>
@@ -117,31 +130,69 @@ th{background:#eee}
 <div class="accRow gastosTotal"><span>TOTAL GASTOS</span><b id="gastosTotalBottom">₱0.00</b></div>
 </div>
 </div>
-
 <div class="acc">
 <div class="accRow"><span>TOTAL KITA - HISTORY</span><b style="color:#2e7d32" id="accInc2">₱0.00</b></div>
 <div class="accRow"><span>TOTAL GASTOS - HISTORY</span><b style="color:#d32f2f" id="accExp2">₱0.00</b></div>
 <div class="accRow total" id="accTotalRow2"><span>NATIRA - HISTORY</span><b id="accNet2">₱0.00</b></div>
 </div>
-
 <p id="emptyData" style="text-align:center;padding:20px;color:#888">Wala pang history, parekoy. Mag TIME-IN ka na at mag-ADD.</p>
 <button class="viewBtn" style="background:#2e7d32" onclick="downloadCSV()">⬇ DOWNLOAD EXCEL / CSV - ARCHIVE</button>
 <button class="backBtn" onclick="backToMain()">⬅ BALIK SA MAIN</button>
 </div>
 
 <script>
-// DALAWANG LAGAYAN PAREKOY - PARA HINDI MABURA YUNG ARCHIVE
-let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]'); // CURRENT SHIFT LANG - pwede mag ZERO
-let history=JSON.parse(localStorage.getItem('bossKaiyahHISTORY')||'[]'); // ARCHIVE - HINDI NABUBURA
-// Kung luma pa yung data mo at wala pang history, ilipat natin yung luma sa history ng isang beses
+let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]');
+let history=JSON.parse(localStorage.getItem('bossKaiyahHISTORY')||'[]');
 if(history.length==0 && data.length>0){ history=data.slice(); localStorage.setItem('bossKaiyahHISTORY', JSON.stringify(history)); }
 let notifiedAt=parseInt(localStorage.getItem('bossNotified')||'0');
-function openDataPage(){document.getElementById('pageMain').classList.remove('active');document.getElementById('pageData').classList.add('active');showDataPage();window.scrollTo(0,0);}
-function backToMain(){document.getElementById('pageData').classList.remove('active');document.getElementById('pageMain').classList.add('active');show();window.scrollTo(0,0);}
+// TARGET - GALING SA DRAWING MO PAREKOY
+function saveTarget(){
+let t=parseFloat(document.getElementById('targetInput').value)||0;
+localStorage.setItem('bossTarget', t.toString());
+updateTarget();
+}
+function loadTarget(){
+let t=localStorage.getItem('bossTarget')||'';
+document.getElementById('targetInput').value=t;
+updateTarget();
+}
+function updateTarget(){
+let target=parseFloat(localStorage.getItem('bossTarget')||'0');
+let current=data.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
+document.getElementById('targetShow').innerText='₱'+target.toFixed(2)+' / day';
+document.getElementById('currentShow').innerText='₱'+current.toFixed(2);
+let pct=target>0?Math.min(100,(current/target*100)):0;
+let fill=document.getElementById('progressFill');
+fill.style.width=pct+'%';
+fill.innerText=Math.floor(pct)+'%';
+fill.style.background=pct>=100?'#2e7d32':pct>=50?'#ff9800':'#1976d2';
+let msg=document.getElementById('targetMsg');
+if(target==0){ msg.innerText='Mag-set ka ng target mo, parekoy! Halimbawa: 1500'; msg.style.color='#1976d2'; }
+else if(current>=target){ msg.innerText='🎉 AYOS PAREKOY! NA-ABOT MO NA YUNG TARGET MO! ₱'+current.toFixed(2)+' / ₱'+target.toFixed(2)+'!'; msg.style.color='#2e7d32'; }
+else{ msg.innerText='Habol pa, parekoy! ₱'+(target-current).toFixed(2)+' pa kulang para ma-abot mo yung target mo!'; msg.style.color='#d32f2f'; }
+}
+// PAGE MEMORY - PARA HINDI BUMALIK SA MAIN PAG NAG-REFRESH
+function openDataPage(){
+localStorage.setItem('bossLastPage','data');
+document.getElementById('pageMain').classList.remove('active');
+document.getElementById('pageData').classList.add('active');
+showDataPage();
+window.scrollTo(0,0);
+}
+function backToMain(){
+localStorage.setItem('bossLastPage','main');
+document.getElementById('pageData').classList.remove('active');
+document.getElementById('pageMain').classList.add('active');
+show();
+window.scrollTo(0,0);
+}
+function restorePage(){
+let last=localStorage.getItem('bossLastPage')||'main';
+if(last=='data'){ document.getElementById('pageMain').classList.remove('active'); document.getElementById('pageData').classList.add('active'); showDataPage(); }
+}
 function showDataPage(){
 let type=document.getElementById('filterType').value;
 let date=document.getElementById('filterDate').value;
-// VIEW DATA = HISTORY, HINDI YUNG CURRENT SHIFT LANG
 let filtered=history.filter(x=>{if(type!='all' && x.type!=type) return false; if(date && x.date!=date) return false; return true;});
 let incList=filtered.filter(x=>x.type=='income');
 let expList=filtered.filter(x=>x.type=='expense');
@@ -178,11 +229,10 @@ let inc=history.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
 let exp=history.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
 let net=inc-exp;
 let totalHours=history.filter(x=>x.type=='income').reduce((s,x)=>s+parseFloat(x.hours||0),0);
-let csv="KITA MONITORING - BOSS KAIYAH - ARCHIVE / HISTORY - HINDI NABUBURA\n\nTOTAL KITA,"+inc.toFixed(2)+"\nTOTAL GASTOS,"+exp.toFixed(2)+"\nNATIRA,"+net.toFixed(2)+"\nTOTAL WORKING HOURS,"+totalHours.toFixed(2)+" hrs\n\n";
-csv+="KITA TABLE - HISTORY\nPetsa,App,Kita,Oras\n";
+let csv="KITA MONITORING - BOSS KAIYAH - ARCHIVE\n\nTOTAL KITA,"+inc.toFixed(2)+"\nTOTAL GASTOS,"+exp.toFixed(2)+"\nNATIRA,"+net.toFixed(2)+"\nTOTAL WORKING HOURS,"+totalHours.toFixed(2)+" hrs\n\n";
+csv+="KITA TABLE\nPetsa,App,Kita,Oras\n";
 history.filter(x=>x.type=='income').forEach(x=>{csv+=`${x.date},${x.app},${x.amount},${x.hours}\n`;});
-csv+=`TOTAL KITA,,${inc.toFixed(2)}\n\n`;
-csv+="GASTOS TABLE - HISTORY - WALANG ORAS\nPetsa,App,Gastos\n";
+csv+=`TOTAL KITA,,${inc.toFixed(2)}\n\nGASTOS TABLE\nPetsa,App,Gastos\n`;
 history.filter(x=>x.type=='expense').forEach(x=>{csv+=`${x.date},${x.app},${x.amount}\n`;});
 csv+=`TOTAL GASTOS,,${exp.toFixed(2)}\n\nNATIRA,,${net.toFixed(2)}\n`;
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Kita-Monitoring-ARCHIVE.csv';a.click();
@@ -195,38 +245,16 @@ function toggleBreak(){let start=document.getElementById('startTime').value;if(!
 function updateLock(){let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;let onBreak=isOnBreak();let isWorking=start&&!end&&!onBreak;let btns=['btnKita','btnGastos'];btns.forEach(id=>{document.getElementById(id).disabled=!isWorking;});let breakBtn=document.getElementById('btnBreak');breakBtn.disabled=!start||!!end;breakBtn.innerText=onBreak?'▶ RESUME - BALIK TRABAHO NA':'☕ BREAK - PAHINGA MUNA';breakBtn.style.background=onBreak?'#2e7d32':'#ff9800';let lock=document.getElementById('lockMsg');let live=document.getElementById('liveBox');if(!start){lock.style.display='block';lock.innerText='⛔ Naka-lock lahat. Mag TIME-IN ka muna, parekoy.';live.className='live';}else if(end){lock.style.display='block';lock.innerText='⛔ Tapos na shift mo! Naka TIME-OUT ka na. Pindutin mo NEW SHIFT.';live.className='live done';}else if(onBreak){lock.style.display='block';lock.innerText='☕ Naka-BREAK ka, parekoy! Naka-pause yung oras mo.';live.className='live break';}else{lock.style.display='none';live.className='live on';}let bi=document.getElementById('breakInfo');let tb=parseFloat(localStorage.getItem('bossTotalBreak')||'0');if(tb>0||onBreak){bi.style.display='block';bi.innerText='Total Break mo ngayon: '+formatHours(getBreakHours())+' - Hindi yan kasama sa work hours mo.';}else{bi.style.display='none';}}
 function startNow(){let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());document.getElementById('startTime').value=now.toISOString().slice(0,16);document.getElementById('endTime').value='';localStorage.removeItem('bossBreakStart');localStorage.setItem('bossTotalBreak','0');localStorage.setItem('bossNotified','0');notifiedAt=0;saveShift();}
 function endNow(){if(!document.getElementById('startTime').value) return alert('Mag TIME-IN ka muna, parekoy!');if(isOnBreak()){alert('Naka-BREAK ka pa, parekoy! Mag RESUME ka muna bago mag TIME-OUT.');return;}let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());document.getElementById('endTime').value=now.toISOString().slice(0,16);saveShift();}
-function clearShift(){
-if(!confirm('Mag NEW SHIFT na tayo, parekoy? Yung CURRENT SHIFT mo lang yung mag-ZERO. Yung ARCHIVE / HISTORY mo sa VIEW DATA, HINDI MABUBURA. Sigurado ka?')) return;
-data=[]; // CURRENT SHIFT LANG YUNG BUBURAHIN PAREKOY
-localStorage.setItem('bossKaiyahV3', JSON.stringify(data));
-// HISTORY HINDI GINAGALAW - NANDOON PA RIN
-localStorage.removeItem('bossShift'); localStorage.removeItem('bossBreakStart'); localStorage.setItem('bossTotalBreak','0'); localStorage.setItem('bossNotified','0'); notifiedAt=0;
-document.getElementById('startTime').value=''; document.getElementById('endTime').value='';
-saveShift(); show();
-alert('Bagong shift na, parekoy! Yung CURRENT mo naka-ZERO na. Pero yung ARCHIVE mo sa VIEW DATA, nandun pa rin! Hindi nabura!');
-}
+function clearShift(){if(!confirm('Mag NEW SHIFT na tayo, parekoy? Yung CURRENT SHIFT lang yung mag-ZERO. Yung ARCHIVE mo, HINDI MABUBURA.')) return;data=[];localStorage.setItem('bossKaiyahV3', JSON.stringify(data));localStorage.removeItem('bossShift');localStorage.removeItem('bossBreakStart');localStorage.setItem('bossTotalBreak','0');localStorage.setItem('bossNotified','0');notifiedAt=0;document.getElementById('startTime').value='';document.getElementById('endTime').value='';saveShift();show();updateTarget();alert('Bagong shift na, parekoy! Current mo naka-ZERO na. Archive mo, nandun pa rin!');}
 function getAutoHours(){let s=document.getElementById('startTime').value;if(!s) return 0;let start=new Date(s);let e=document.getElementById('endTime').value;let end=e?new Date(e):new Date();let h=(end-start)/3600000-getBreakHours();return h>0?parseFloat(h.toFixed(2)):0;}
 function formatHours(h){let hrs=Math.floor(h);let mins=Math.round((h-hrs)*60);if(mins==60){hrs++;mins=0;}return hrs+" hrs "+mins+" mins";}
 function updateLive(){let s=document.getElementById('startTime').value;let box=document.getElementById('liveBox');if(!s){box.innerText='🔒 HINDI KA PA NAKA TIME-IN, PAREKOY. MAG-SET KA MUNA NG START.';return;}let h=getAutoHours();let e=document.getElementById('endTime').value;let notify=document.getElementById('notifyBox');if(isOnBreak()){let bs=new Date(localStorage.getItem('bossBreakStart'));let bh=(new Date()-bs)/3600000;box.innerText='☕ NAKA-BREAK KA! Pahinga: '+formatHours(bh)+' - Work mo so far: '+h.toFixed(2)+' hrs';notify.style.display='none';return;}if(e){box.innerText='✅ TIME OUT KA NA! Total Work: '+formatHours(h)+' ('+h.toFixed(2)+' hrs) - Break: '+formatHours(getBreakHours());notify.style.display='none';}else{box.innerText='⏱️ NAKA TIME-IN KA NA! LIVE WORK: '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';let milestone=Math.floor(h/5);if(milestone>0&&milestone>notifiedAt){notifiedAt=milestone;localStorage.setItem('bossNotified',milestone.toString());notify.style.display='block';notify.innerText='😴 PAREKOY, '+(milestone*5)+' HOURS KA NA! PAHINGA KA MUNA BOSS! Pindutin mo BREAK.';}else if(milestone==0){notify.style.display='none';}}}
 setInterval(()=>{updateLive();updateLock();},1000);
-function quickAdd(type){
-let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;
-if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
-if(end) return alert('Naka TIME-OUT ka na, parekoy!');
-if(isOnBreak()) return alert('Naka-BREAK ka, parekoy! Mag RESUME ka muna.');
-let app=type=='income'?document.getElementById('kitaApp').value:document.getElementById('gastosApp').value;
-let amt=prompt(type=='income'?'Magkano KITA mo, parekoy?':'Magkano GASTOS mo, parekoy?');
-if(!amt) return;
-let entry={app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:'',note:'Auto',date:new Date().toISOString().slice(0,10)};
-// DALAWA YUNG LALAGYAN PAREKOY - CURRENT AT ARCHIVE
-data.push(entry);
-history.push(entry);
-save();
-}
-function save(){localStorage.setItem('bossKaiyahV3',JSON.stringify(data));localStorage.setItem('bossKaiyahHISTORY',JSON.stringify(history));show();}
-function del(i){if(confirm('Burahin mo ba to sa CURRENT SHIFT mo, parekoy? Yung sa ARCHIVE / HISTORY, hindi mabubura.')){data.splice(i,1);save();}}
+function quickAdd(type){let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;if(!start) return alert('Mag TIME-IN ka muna, parekoy!');if(end) return alert('Naka TIME-OUT ka na, parekoy!');if(isOnBreak()) return alert('Naka-BREAK ka, parekoy! Mag RESUME ka muna.');let app=type=='income'?document.getElementById('kitaApp').value:document.getElementById('gastosApp').value;let amt=prompt(type=='income'?'Magkano KITA mo, parekoy?':'Magkano GASTOS mo, parekoy?');if(!amt) return;let entry={app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:'',note:'Auto',date:new Date().toISOString().slice(0,10)};data.push(entry);history.push(entry);save();}
+function save(){localStorage.setItem('bossKaiyahV3',JSON.stringify(data));localStorage.setItem('bossKaiyahHISTORY',JSON.stringify(history));show();updateTarget();}
+function del(i){if(confirm('Burahin mo ba to sa CURRENT SHIFT mo, parekoy? Yung sa ARCHIVE, hindi mabubura.')){data.splice(i,1);save();}}
 function show(){let inc=data.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);let exp=data.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);let net=inc-exp;document.getElementById('incTotal').innerText='₱'+inc.toFixed(2);document.getElementById('expTotal').innerText='₱'+exp.toFixed(2);let netEl=document.getElementById('netTotal');netEl.innerText='₱'+net.toFixed(2);netEl.style.color=net<0?'#d32f2f':'#2e7d32';let h='';data.slice().reverse().forEach((x,idx)=>{let ri=data.length-1-idx;let amt=x.type=='income'?'+₱'+x.amount.toFixed(2):'-₱'+x.amount.toFixed(2);h+=`<tr><td>${x.app}<br><small>${x.date}</small></td><td style="color:${x.type=='income'?'green':'red'};font-weight:bold">${amt}</td><td>${x.hours} hrs<br><small>${formatHours(x.hours)}</small></td><td><button class="del" onclick="del(${ri})">✕</button></td></tr>`;});document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data sa current shift, parekoy. Mag TIME-IN ka na.</td></tr>';}
-loadShift();show();updateLock();updateLive();
+loadShift();loadTarget();show();updateLock();updateLive();restorePage();
 </script>
 </body>
 </html>
