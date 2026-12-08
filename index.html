@@ -49,7 +49,7 @@ th{background:#eee}
 <label class="small">END WORKING: TIME OUT MO</label>
 <input type="datetime-local" id="endTime" onchange="saveShift()">
 <div class="live" id="liveBox">🔒 HINDI KA PA NAKA TIME-IN, PAREKOY.</div>
-<div id="notifyBox" class="notify">😴 PAREKOY, 5 HOURS KA NA! PAHINGA KA MUNA BOSS! Pindutin mo BREAK.</div>
+<div id="notifyBox" class="notify">😴 PAREKOY, 5 HOURS KA NA! PAHINGA KA MUNA BOSS!</div>
 <div id="lockMsg" class="lock">⛔ Naka-lock lahat. Mag TIME-IN ka muna.</div>
 
 <div style="display:flex;gap:8px;margin-top:8px;justify-content:center">
@@ -61,14 +61,10 @@ th{background:#eee}
 <button class="breakBtn" id="btnBreak" onclick="toggleBreak()">☕ BREAK - PAHINGA MUNA</button>
 <div id="breakInfo" style="text-align:center;font-size:12px;color:#e65100;font-weight:bold;margin-top:4px;display:none"></div>
 
+<!-- ITO NA LANG MATITIRA PAREKOY - KITA AT GASTOS LANG -->
 <div class="row"><label>KITA</label><select id="kitaApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select><button class="add" id="btnKita" onclick="quickAdd('income')">ADD</button></div>
 <div class="row"><label>GASTOS</label><select id="gastosApp"><option>Gas ⛽</option><option>Pagkain 🍔</option><option>Load 📱</option><option>Bills 🧾</option></select><button class="add" id="btnGastos" onclick="quickAdd('expense')">ADD</button></div>
 
-<label class="small">HEALING APPS</label>
-<select id="healingApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select>
-<input type="number" id="amount" placeholder="Magkano?" style="margin-top:10px">
-<input type="text" id="note" placeholder="Note: Gcash / Wallet" style="margin-top:8px">
-<button class="add" id="btnAddTable" style="width:100%;margin-top:8px;padding:13px" onclick="addFull()">+ IDAGDAG SA TABLE</button>
 <table><tr><th>DATA</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbody"></tbody></table>
 <button class="excel" id="btnExcel" onclick="exportExcel()">📗 EXPORT TO EXCEL</button>
 </div>
@@ -98,7 +94,6 @@ let start=document.getElementById('startTime').value;
 if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
 if(document.getElementById('endTime').value) return alert('Naka TIME-OUT ka na, parekoy!');
 if(isOnBreak()){
-// Tapos na break, idagdag sa total break
 let bs=new Date(localStorage.getItem('bossBreakStart'));
 let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0') + (new Date()-bs)/3600000;
 localStorage.setItem('bossTotalBreak', total.toString());
@@ -115,7 +110,7 @@ let start=document.getElementById('startTime').value;
 let end=document.getElementById('endTime').value;
 let onBreak=isOnBreak();
 let isWorking = start && !end && !onBreak;
-let btns=['btnKita','btnGastos','btnAddTable','btnExcel'];
+let btns=['btnKita','btnGastos','btnExcel'];
 btns.forEach(id=>{document.getElementById(id).disabled=!isWorking;});
 let breakBtn=document.getElementById('btnBreak');
 breakBtn.disabled = !start || !!end;
@@ -125,7 +120,7 @@ let lock=document.getElementById('lockMsg');
 let live=document.getElementById('liveBox');
 if(!start){ lock.style.display='block'; lock.innerText='⛔ Naka-lock lahat. Mag TIME-IN ka muna, parekoy.'; live.className='live'; }
 else if(end){ lock.style.display='block'; lock.innerText='⛔ Tapos na shift mo! Naka TIME-OUT ka na. Pindutin mo NEW SHIFT.'; live.className='live done'; }
-else if(onBreak){ lock.style.display='block'; lock.innerText='☕ Naka-BREAK ka, parekoy! Naka-pause yung oras mo. Pindutin mo RESUME.'; live.className='live break'; }
+else if(onBreak){ lock.style.display='block'; lock.innerText='☕ Naka-BREAK ka, parekoy! Naka-pause yung oras mo.'; live.className='live break'; }
 else{ lock.style.display='none'; live.className='live on'; }
 let bi=document.getElementById('breakInfo');
 let tb=parseFloat(localStorage.getItem('bossTotalBreak')||'0');
@@ -145,10 +140,15 @@ let now=new Date(); now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
 document.getElementById('endTime').value=now.toISOString().slice(0,16);
 saveShift();
 }
+// NEW SHIFT = BALIK SA ZERO LAHAT PAREKOY
 function clearShift(){
-if(!confirm('Mag NEW SHIFT na tayo, parekoy? Yung kita mo sa table, hindi mabubura.')) return;
+if(!confirm('Mag NEW SHIFT na tayo, parekoy? Babalik sa ZERO yung INCOME, EXPENSE, TOTAL at TABLE. Sigurado ka?')) return;
+data=[]; // burahin lahat ng kita/gastos
+localStorage.setItem('bossKaiyahV3', JSON.stringify(data));
 localStorage.removeItem('bossShift'); localStorage.removeItem('bossBreakStart'); localStorage.setItem('bossTotalBreak','0'); localStorage.setItem('bossNotified','0'); notifiedAt=0;
-document.getElementById('startTime').value=''; document.getElementById('endTime').value=''; saveShift();
+document.getElementById('startTime').value=''; document.getElementById('endTime').value='';
+saveShift(); show();
+alert('Bagong shift na, parekoy! Naka-ZERO na lahat. Good luck!');
 }
 function getAutoHours(){
 let s=document.getElementById('startTime').value;
@@ -177,7 +177,6 @@ return;
 if(e){box.innerText='✅ TIME OUT KA NA! Total Work: '+formatHours(h)+' ('+h.toFixed(2)+' hrs) - Break: '+formatHours(getBreakHours()); notify.style.display='none';}
 else{
 box.innerText='⏱️ NAKA TIME-IN KA NA! LIVE WORK: '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';
-// EVERY 5 HOURS NOTIFY
 let milestone=Math.floor(h/5);
 if(milestone>0 && milestone>notifiedAt){
 notifiedAt=milestone; localStorage.setItem('bossNotified',milestone.toString());
@@ -198,17 +197,6 @@ if(!amt) return;
 data.push({app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:'',note:'Auto',date:new Date().toISOString().slice(0,10)});
 save();
 }
-function addFull(){
-let start=document.getElementById('startTime').value; let end=document.getElementById('endTime').value;
-if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
-if(end) return alert('Naka TIME-OUT ka na, parekoy!');
-if(isOnBreak()) return alert('Naka-BREAK ka, parekoy!');
-let app=document.getElementById('healingApp').value;
-let amount=parseFloat(document.getElementById('amount').value)||0;
-if(!amount) return alert('Lagay mo muna magkano, parekoy!');
-data.push({app,type:'income',amount,hours:getAutoHours(),start,end:'',note:document.getElementById('note').value||'Wallet',date:new Date().toISOString().slice(0,10)});
-save(); document.getElementById('amount').value='';
-}
 function save(){localStorage.setItem('bossKaiyahV3',JSON.stringify(data));show();}
 function del(i){if(confirm('Burahin mo ba to, parekoy?')){data.splice(i,1);save();}}
 function show(){
@@ -219,7 +207,6 @@ document.getElementById('incTotal').innerText='₱'+inc.toFixed(2);
 document.getElementById('expTotal').innerText='₱'+exp.toFixed(2);
 let netEl=document.getElementById('netTotal');
 netEl.innerText='₱'+net.toFixed(2);
-// PULA PAG NEGATIVE, GREEN PAG POSITIVE
 netEl.style.color = net<0 ? '#d32f2f' : '#2e7d32';
 let h='';
 data.slice().reverse().forEach((x,idx)=>{
@@ -227,7 +214,7 @@ let ri=data.length-1-idx;
 let amt=x.type=='income'?'+₱'+x.amount.toFixed(2):'-₱'+x.amount.toFixed(2);
 h+=`<tr><td>${x.app}<br><small>${x.date}</small></td><td style="color:${x.type=='income'?'green':'red'};font-weight:bold">${amt}</td><td>${x.hours} hrs<br><small>${formatHours(x.hours)}</small></td><td><button class="del" onclick="del(${ri})">✕</button></td></tr>`;
 });
-document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data, parekoy.</td></tr>';
+document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data, parekoy. Mag TIME-IN ka na.</td></tr>';
 }
 function exportExcel(){
 let start=document.getElementById('startTime').value; let end=document.getElementById('endTime').value;
