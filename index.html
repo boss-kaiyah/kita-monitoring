@@ -16,13 +16,23 @@ h1{text-align:center;font-size:22px;margin-bottom:12px}
 .row label{width:70px;font-weight:bold}
 select,input{padding:11px;border:1px solid #aaa;border-radius:6px;font-size:15px;width:100%}
 button.add{background:#2e7d32;color:#fff;border:none;padding:11px 14px;border-radius:6px;font-weight:bold;white-space:nowrap}
+button.add:disabled{background:#aaa !important;color:#eee;cursor:not-allowed}
 label.small{font-weight:bold;font-size:14px;display:block;margin-top:12px}
-.live{background:#e8f5e9;border:1px solid #2e7d32;border-radius:8px;padding:10px;text-align:center;font-weight:bold;color:#2e7d32;margin-top:8px}
+.live{background:#fff3cd;border:1px solid #d32f2f;border-radius:8px;padding:10px;text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px}
+.live.on{background:#e8f5e9;border-color:#2e7d32;color:#2e7d32}
+.live.done{background:#eee;border-color:#666;color:#333}
+.live.break{background:#fff3e0;border-color:#ff9800;color:#e65100}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 th,td{border:1px solid #333;padding:8px 4px;text-align:center}
 th{background:#eee}
 .excel{background:#1976d2;color:#fff;border:none;padding:13px;border-radius:8px;width:100%;font-weight:bold;margin-top:12px}
+.excel:disabled{background:#aaa;color:#eee}
 .del{color:red;border:none;background:none;font-size:16px}
+.smallBtn{padding:9px 12px;border-radius:6px;border:1px solid #999;background:#fff;font-weight:bold;font-size:12px}
+.breakBtn{background:#ff9800;color:#fff;border:none;padding:12px;border-radius:8px;width:100%;font-weight:bold;margin-top:8px;font-size:15px}
+.breakBtn:disabled{background:#aaa}
+.lock{font-size:12px;color:#d32f2f;text-align:center;font-weight:bold;margin-top:6px}
+.notify{background:#ffebee;border:2px solid #d32f2f;border-radius:8px;padding:12px;text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px;display:none;font-size:15px}
 </style>
 </head>
 <body>
@@ -31,61 +41,172 @@ th{background:#eee}
 <div class="top">
 <div>EXPENSE<br><span class="red" id="expTotal">₱0.00</span></div>
 <div>INCOME<br><span class="green" id="incTotal">₱0.00</span></div>
-<div>TOTAL<br><span class="green" id="netTotal">₱0.00</span></div>
+<div>TOTAL<br><span id="netTotal">₱0.00</span></div>
 </div>
-<div class="row"><label>KITA</label><select id="kitaApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select><button class="add" onclick="quickAdd('income')">ADD</button></div>
-<div class="row"><label>GASTOS</label><select id="gastosApp"><option>Gas ⛽</option><option>Pagkain 🍔</option><option>Load 📱</option><option>Bills 🧾</option></select><button class="add" onclick="quickAdd('expense')">ADD</button></div>
-<label class="small">START WORKING: DATE & TIME</label>
-<input type="datetime-local" id="startTime" onchange="updateLive()">
-<label class="small">END WORKING:</label>
-<input type="datetime-local" id="endTime" onchange="updateLive()">
-<div class="live" id="liveBox">⏱️ Wala pang START. Mag-set ka muna, parekoy.</div>
+
+<label class="small">START WORKING: DATE & TIME - TIME IN MO</label>
+<input type="datetime-local" id="startTime" onchange="saveShift()">
+<label class="small">END WORKING: TIME OUT MO</label>
+<input type="datetime-local" id="endTime" onchange="saveShift()">
+<div class="live" id="liveBox">🔒 HINDI KA PA NAKA TIME-IN, PAREKOY.</div>
+<div id="notifyBox" class="notify">😴 PAREKOY, 5 HOURS KA NA! PAHINGA KA MUNA BOSS! Pindutin mo BREAK.</div>
+<div id="lockMsg" class="lock">⛔ Naka-lock lahat. Mag TIME-IN ka muna.</div>
+
+<div style="display:flex;gap:8px;margin-top:8px;justify-content:center">
+<button class="smallBtn" onclick="startNow()">▶ START NOW</button>
+<button class="smallBtn" onclick="endNow()">⏹ END NOW</button>
+<button class="smallBtn" style="color:red" onclick="clearShift()">🗑 NEW SHIFT</button>
+</div>
+
+<button class="breakBtn" id="btnBreak" onclick="toggleBreak()">☕ BREAK - PAHINGA MUNA</button>
+<div id="breakInfo" style="text-align:center;font-size:12px;color:#e65100;font-weight:bold;margin-top:4px;display:none"></div>
+
+<div class="row"><label>KITA</label><select id="kitaApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select><button class="add" id="btnKita" onclick="quickAdd('income')">ADD</button></div>
+<div class="row"><label>GASTOS</label><select id="gastosApp"><option>Gas ⛽</option><option>Pagkain 🍔</option><option>Load 📱</option><option>Bills 🧾</option></select><button class="add" id="btnGastos" onclick="quickAdd('expense')">ADD</button></div>
+
 <label class="small">HEALING APPS</label>
 <select id="healingApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select>
 <input type="number" id="amount" placeholder="Magkano?" style="margin-top:10px">
 <input type="text" id="note" placeholder="Note: Gcash / Wallet" style="margin-top:8px">
-<button class="add" style="width:100%;margin-top:8px;padding:13px" onclick="addFull()">+ IDAGDAG SA TABLE</button>
-<table><tr><th>LALAMOVE (V)</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbody"></tbody></table>
-<button class="excel" onclick="exportExcel()">📗 EXPORT TO EXCEL</button>
+<button class="add" id="btnAddTable" style="width:100%;margin-top:8px;padding:13px" onclick="addFull()">+ IDAGDAG SA TABLE</button>
+<table><tr><th>DATA</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbody"></tbody></table>
+<button class="excel" id="btnExcel" onclick="exportExcel()">📗 EXPORT TO EXCEL</button>
 </div>
 <script>
 let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]');
+let notifiedAt=parseInt(localStorage.getItem('bossNotified')||'0');
+function saveShift(){
+localStorage.setItem('bossShift',JSON.stringify({start:document.getElementById('startTime').value,end:document.getElementById('endTime').value,breakStart:localStorage.getItem('bossBreakStart')||'',totalBreak:localStorage.getItem('bossTotalBreak')||'0'}));
+updateLock(); updateLive();
+}
+function loadShift(){
+let s=JSON.parse(localStorage.getItem('bossShift')||'{}');
+if(s.start) document.getElementById('startTime').value=s.start;
+if(s.end) document.getElementById('endTime').value=s.end;
+if(s.totalBreak) localStorage.setItem('bossTotalBreak',s.totalBreak);
+if(s.breakStart) localStorage.setItem('bossBreakStart',s.breakStart);
+}
+function getBreakHours(){
+let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0');
+let bs=localStorage.getItem('bossBreakStart');
+if(bs){ total += (new Date()-new Date(bs))/3600000; }
+return total;
+}
+function isOnBreak(){ return !!localStorage.getItem('bossBreakStart'); }
+function toggleBreak(){
+let start=document.getElementById('startTime').value;
+if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
+if(document.getElementById('endTime').value) return alert('Naka TIME-OUT ka na, parekoy!');
+if(isOnBreak()){
+// Tapos na break, idagdag sa total break
+let bs=new Date(localStorage.getItem('bossBreakStart'));
+let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0') + (new Date()-bs)/3600000;
+localStorage.setItem('bossTotalBreak', total.toString());
+localStorage.removeItem('bossBreakStart');
+alert('Balik trabaho na, parekoy! Naka-pahinga ka ng '+formatHours((new Date()-bs)/3600000));
+}else{
+localStorage.setItem('bossBreakStart', new Date().toISOString());
+alert('Sige parekoy, pahinga ka muna! Naka-pause na yung oras mo.');
+}
+saveShift();
+}
+function updateLock(){
+let start=document.getElementById('startTime').value;
+let end=document.getElementById('endTime').value;
+let onBreak=isOnBreak();
+let isWorking = start && !end && !onBreak;
+let btns=['btnKita','btnGastos','btnAddTable','btnExcel'];
+btns.forEach(id=>{document.getElementById(id).disabled=!isWorking;});
+let breakBtn=document.getElementById('btnBreak');
+breakBtn.disabled = !start || !!end;
+breakBtn.innerText = onBreak ? '▶ RESUME - BALIK TRABAHO NA' : '☕ BREAK - PAHINGA MUNA';
+breakBtn.style.background = onBreak ? '#2e7d32' : '#ff9800';
+let lock=document.getElementById('lockMsg');
+let live=document.getElementById('liveBox');
+if(!start){ lock.style.display='block'; lock.innerText='⛔ Naka-lock lahat. Mag TIME-IN ka muna, parekoy.'; live.className='live'; }
+else if(end){ lock.style.display='block'; lock.innerText='⛔ Tapos na shift mo! Naka TIME-OUT ka na. Pindutin mo NEW SHIFT.'; live.className='live done'; }
+else if(onBreak){ lock.style.display='block'; lock.innerText='☕ Naka-BREAK ka, parekoy! Naka-pause yung oras mo. Pindutin mo RESUME.'; live.className='live break'; }
+else{ lock.style.display='none'; live.className='live on'; }
+let bi=document.getElementById('breakInfo');
+let tb=parseFloat(localStorage.getItem('bossTotalBreak')||'0');
+if(tb>0 || onBreak){ bi.style.display='block'; bi.innerText='Total Break mo ngayon: '+formatHours(getBreakHours())+' - Hindi yan kasama sa work hours mo.'; } else { bi.style.display='none'; }
+}
+function startNow(){
+let now=new Date(); now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
+document.getElementById('startTime').value=now.toISOString().slice(0,16);
+document.getElementById('endTime').value='';
+localStorage.removeItem('bossBreakStart'); localStorage.setItem('bossTotalBreak','0'); localStorage.setItem('bossNotified','0'); notifiedAt=0;
+saveShift();
+}
+function endNow(){
+if(!document.getElementById('startTime').value) return alert('Mag TIME-IN ka muna, parekoy!');
+if(isOnBreak()){ alert('Naka-BREAK ka pa, parekoy! Mag RESUME ka muna bago mag TIME-OUT.'); return; }
+let now=new Date(); now.setMinutes(now.getMinutes()-now.getTimezoneOffset());
+document.getElementById('endTime').value=now.toISOString().slice(0,16);
+saveShift();
+}
+function clearShift(){
+if(!confirm('Mag NEW SHIFT na tayo, parekoy? Yung kita mo sa table, hindi mabubura.')) return;
+localStorage.removeItem('bossShift'); localStorage.removeItem('bossBreakStart'); localStorage.setItem('bossTotalBreak','0'); localStorage.setItem('bossNotified','0'); notifiedAt=0;
+document.getElementById('startTime').value=''; document.getElementById('endTime').value=''; saveShift();
+}
 function getAutoHours(){
 let s=document.getElementById('startTime').value;
 if(!s) return 0;
 let start=new Date(s);
 let e=document.getElementById('endTime').value;
 let end=e?new Date(e):new Date();
-let h=(end-start)/3600000;
+let h=(end-start)/3600000 - getBreakHours();
 return h>0?parseFloat(h.toFixed(2)):0;
 }
 function formatHours(h){let hrs=Math.floor(h);let mins=Math.round((h-hrs)*60);if(mins==60){hrs++;mins=0;}return hrs+" hrs "+mins+" mins";}
 function updateLive(){
 let s=document.getElementById('startTime').value;
 let box=document.getElementById('liveBox');
-if(!s){box.innerText='⏱️ Wala pang START. Mag-set ka muna, parekoy.';return;}
+if(!s){box.innerText='🔒 HINDI KA PA NAKA TIME-IN, PAREKOY. MAG-SET KA MUNA NG START.';return;}
 let h=getAutoHours();
 let e=document.getElementById('endTime').value;
-if(e){box.innerText='✅ Tapos ka na! Total: '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';}
-else{box.innerText='⏱️ LIVE: '+formatHours(h)+' ka na nagtatrabaho ('+h.toFixed(2)+' hrs) - Auto!';}
+let notify=document.getElementById('notifyBox');
+if(isOnBreak()){
+let bs=new Date(localStorage.getItem('bossBreakStart'));
+let bh=(new Date()-bs)/3600000;
+box.innerText='☕ NAKA-BREAK KA! Pahinga: '+formatHours(bh)+' - Work mo so far: '+h.toFixed(2)+' hrs';
+notify.style.display='none';
+return;
 }
-setInterval(updateLive,1000);
+if(e){box.innerText='✅ TIME OUT KA NA! Total Work: '+formatHours(h)+' ('+h.toFixed(2)+' hrs) - Break: '+formatHours(getBreakHours()); notify.style.display='none';}
+else{
+box.innerText='⏱️ NAKA TIME-IN KA NA! LIVE WORK: '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';
+// EVERY 5 HOURS NOTIFY
+let milestone=Math.floor(h/5);
+if(milestone>0 && milestone>notifiedAt){
+notifiedAt=milestone; localStorage.setItem('bossNotified',milestone.toString());
+notify.style.display='block';
+notify.innerText='😴 PAREKOY, '+ (milestone*5) +' HOURS KA NA! PAHINGA KA MUNA BOSS! Pindutin mo BREAK.';
+}else if(milestone==0){ notify.style.display='none'; }
+}
+}
+setInterval(()=>{updateLive();updateLock();},1000);
 function quickAdd(type){
+let start=document.getElementById('startTime').value; let end=document.getElementById('endTime').value;
+if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
+if(end) return alert('Naka TIME-OUT ka na, parekoy!');
+if(isOnBreak()) return alert('Naka-BREAK ka, parekoy! Mag RESUME ka muna.');
 let app=type=='income'?document.getElementById('kitaApp').value:document.getElementById('gastosApp').value;
 let amt=prompt(type=='income'?'Magkano KITA mo, parekoy?':'Magkano GASTOS mo, parekoy?');
 if(!amt) return;
-let start=document.getElementById('startTime').value;
-if(!start) return alert('Mag-set ka muna ng START WORKING, parekoy!');
-data.push({app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:document.getElementById('endTime').value||new Date().toISOString().slice(0,16),note:'Auto',date:new Date().toISOString().slice(0,10)});
+data.push({app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:'',note:'Auto',date:new Date().toISOString().slice(0,10)});
 save();
 }
 function addFull(){
+let start=document.getElementById('startTime').value; let end=document.getElementById('endTime').value;
+if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
+if(end) return alert('Naka TIME-OUT ka na, parekoy!');
+if(isOnBreak()) return alert('Naka-BREAK ka, parekoy!');
 let app=document.getElementById('healingApp').value;
 let amount=parseFloat(document.getElementById('amount').value)||0;
 if(!amount) return alert('Lagay mo muna magkano, parekoy!');
-let start=document.getElementById('startTime').value;
-if(!start) return alert('Mag-set ka muna ng START WORKING, parekoy!');
-data.push({app,type:'income',amount,hours:getAutoHours(),start,end:document.getElementById('endTime').value||new Date().toISOString().slice(0,16),note:document.getElementById('note').value||'Wallet',date:new Date().toISOString().slice(0,10)});
+data.push({app,type:'income',amount,hours:getAutoHours(),start,end:'',note:document.getElementById('note').value||'Wallet',date:new Date().toISOString().slice(0,10)});
 save(); document.getElementById('amount').value='';
 }
 function save(){localStorage.setItem('bossKaiyahV3',JSON.stringify(data));show();}
@@ -93,9 +214,13 @@ function del(i){if(confirm('Burahin mo ba to, parekoy?')){data.splice(i,1);save(
 function show(){
 let inc=data.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
 let exp=data.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
+let net=inc-exp;
 document.getElementById('incTotal').innerText='₱'+inc.toFixed(2);
 document.getElementById('expTotal').innerText='₱'+exp.toFixed(2);
-document.getElementById('netTotal').innerText='₱'+(inc-exp).toFixed(2);
+let netEl=document.getElementById('netTotal');
+netEl.innerText='₱'+net.toFixed(2);
+// PULA PAG NEGATIVE, GREEN PAG POSITIVE
+netEl.style.color = net<0 ? '#d32f2f' : '#2e7d32';
 let h='';
 data.slice().reverse().forEach((x,idx)=>{
 let ri=data.length-1-idx;
@@ -105,12 +230,16 @@ h+=`<tr><td>${x.app}<br><small>${x.date}</small></td><td style="color:${x.type==
 document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data, parekoy.</td></tr>';
 }
 function exportExcel(){
+let start=document.getElementById('startTime').value; let end=document.getElementById('endTime').value;
+if(!start) return alert('Mag TIME-IN ka muna, parekoy!');
+if(end) return alert('Naka TIME-OUT ka na, parekoy!');
+if(isOnBreak()) return alert('Naka-BREAK ka, parekoy!');
 if(!data.length) return alert('Wala pang data, parekoy!');
 let csv="Petsa,App,Type,Kita,Gastos,Start,End,Hour Consume,Note\n";
 data.forEach(x=>{csv+=`${x.date},${x.app},${x.type},${x.type=='income'?x.amount:0},${x.type=='expense'?x.amount:0},${x.start||''},${x.end||''},${x.hours},${x.note||''}\n`;});
 let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Kita-Monitoring-Boss-Kaiyah.csv';a.click();
 }
-show();
+loadShift(); show(); updateLock(); updateLive();
 </script>
 </body>
 </html>
