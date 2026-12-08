@@ -8,15 +8,16 @@
 *{box-sizing:border-box;margin:0;font-family:Arial}
 body{background:#f5f5f5;padding:12px}
 .box{background:#fff;border:2px solid #333;border-radius:8px;padding:14px;max-width:480px;margin:auto}
-h1{text-align:center;font-size:22px;letter-spacing:1px;margin-bottom:12px}
+h1{text-align:center;font-size:22px;margin-bottom:12px}
 .top{display:flex;justify-content:space-between;text-align:center;font-weight:bold;font-size:13px;border-bottom:1px solid #ddd;padding-bottom:10px}
 .top span{display:block;font-size:16px;margin-top:4px}
 .red{color:#d32f2f}.green{color:#2e7d32}
 .row{display:flex;gap:8px;align-items:center;margin:10px 0}
-.row label{width:70px;font-weight:bold;font-size:15px}
+.row label{width:70px;font-weight:bold}
 select,input{padding:11px;border:1px solid #aaa;border-radius:6px;font-size:15px;width:100%}
 button.add{background:#2e7d32;color:#fff;border:none;padding:11px 14px;border-radius:6px;font-weight:bold;white-space:nowrap}
 label.small{font-weight:bold;font-size:14px;display:block;margin-top:12px}
+.live{background:#e8f5e9;border:1px solid #2e7d32;border-radius:8px;padding:10px;text-align:center;font-weight:bold;color:#2e7d32;margin-top:8px}
 table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
 th,td{border:1px solid #333;padding:8px 4px;text-align:center}
 th{background:#eee}
@@ -32,58 +33,62 @@ th{background:#eee}
 <div>INCOME<br><span class="green" id="incTotal">₱0.00</span></div>
 <div>TOTAL<br><span class="green" id="netTotal">₱0.00</span></div>
 </div>
-
-<!-- KITA DROPDOWN (V) -->
-<div class="row"><label>KITA</label><select id="kitaApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option><option>Iba Pa ✨</option></select><button class="add" onclick="quickAdd('income')">ADD</button></div>
-
-<!-- GASTOS DROPDOWN (V) -->
-<div class="row"><label>GASTOS</label><select id="gastosApp"><option>Gas ⛽</option><option>Pagkain 🍔</option><option>Load 📱</option><option>Bills 🧾</option><option>Iba Pa ✨</option></select><button class="add" onclick="quickAdd('expense')">ADD</button></div>
-
+<div class="row"><label>KITA</label><select id="kitaApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select><button class="add" onclick="quickAdd('income')">ADD</button></div>
+<div class="row"><label>GASTOS</label><select id="gastosApp"><option>Gas ⛽</option><option>Pagkain 🍔</option><option>Load 📱</option><option>Bills 🧾</option></select><button class="add" onclick="quickAdd('expense')">ADD</button></div>
 <label class="small">START WORKING: DATE & TIME</label>
-<input type="datetime-local" id="startTime">
+<input type="datetime-local" id="startTime" onchange="updateLive()">
 <label class="small">END WORKING:</label>
-<input type="datetime-local" id="endTime">
-
+<input type="datetime-local" id="endTime" onchange="updateLive()">
+<div class="live" id="liveBox">⏱️ Wala pang START. Mag-set ka muna, parekoy.</div>
 <label class="small">HEALING APPS</label>
 <select id="healingApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select>
-
-<div style="display:flex;gap:8px;margin-top:10px">
-<input type="number" id="amount" placeholder="Magkano?">
-<input type="number" id="hoursManual" placeholder="Oras?">
-</div>
+<input type="number" id="amount" placeholder="Magkano?" style="margin-top:10px">
 <input type="text" id="note" placeholder="Note: Gcash / Wallet" style="margin-top:8px">
 <button class="add" style="width:100%;margin-top:8px;padding:13px" onclick="addFull()">+ IDAGDAG SA TABLE</button>
-
-<table>
-<tr><th>LALAMOVE (V)</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr>
-<tbody id="tbody"></tbody>
-</table>
-
+<table><tr><th>LALAMOVE (V)</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbody"></tbody></table>
 <button class="excel" onclick="exportExcel()">📗 EXPORT TO EXCEL</button>
 </div>
 <script>
-let data=JSON.parse(localStorage.getItem('bossKaiyahV2')||'[]');
-function getHours(){
+let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]');
+function getAutoHours(){
 let s=document.getElementById('startTime').value;
+if(!s) return 0;
+let start=new Date(s);
 let e=document.getElementById('endTime').value;
-if(s&&e){let h=(new Date(e)-new Date(s))/3600000; if(h>0) return h.toFixed(2);}
-return parseFloat(document.getElementById('hoursManual').value)||0;
+let end=e?new Date(e):new Date();
+let h=(end-start)/3600000;
+return h>0?parseFloat(h.toFixed(2)):0;
 }
+function formatHours(h){let hrs=Math.floor(h);let mins=Math.round((h-hrs)*60);if(mins==60){hrs++;mins=0;}return hrs+" hrs "+mins+" mins";}
+function updateLive(){
+let s=document.getElementById('startTime').value;
+let box=document.getElementById('liveBox');
+if(!s){box.innerText='⏱️ Wala pang START. Mag-set ka muna, parekoy.';return;}
+let h=getAutoHours();
+let e=document.getElementById('endTime').value;
+if(e){box.innerText='✅ Tapos ka na! Total: '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';}
+else{box.innerText='⏱️ LIVE: '+formatHours(h)+' ka na nagtatrabaho ('+h.toFixed(2)+' hrs) - Auto!';}
+}
+setInterval(updateLive,1000);
 function quickAdd(type){
 let app=type=='income'?document.getElementById('kitaApp').value:document.getElementById('gastosApp').value;
 let amt=prompt(type=='income'?'Magkano KITA mo, parekoy?':'Magkano GASTOS mo, parekoy?');
 if(!amt) return;
-data.push({app,type,amount:parseFloat(amt),hours:getHours(),start:document.getElementById('startTime').value,end:document.getElementById('endTime').value,note:'',date:new Date().toISOString().slice(0,10)});
+let start=document.getElementById('startTime').value;
+if(!start) return alert('Mag-set ka muna ng START WORKING, parekoy!');
+data.push({app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:document.getElementById('endTime').value||new Date().toISOString().slice(0,16),note:'Auto',date:new Date().toISOString().slice(0,10)});
 save();
 }
 function addFull(){
 let app=document.getElementById('healingApp').value;
 let amount=parseFloat(document.getElementById('amount').value)||0;
 if(!amount) return alert('Lagay mo muna magkano, parekoy!');
-data.push({app,type:'income',amount,hours:getHours(),start:document.getElementById('startTime').value,end:document.getElementById('endTime').value,note:document.getElementById('note').value||'Wallet',date:new Date().toISOString().slice(0,10)});
+let start=document.getElementById('startTime').value;
+if(!start) return alert('Mag-set ka muna ng START WORKING, parekoy!');
+data.push({app,type:'income',amount,hours:getAutoHours(),start,end:document.getElementById('endTime').value||new Date().toISOString().slice(0,16),note:document.getElementById('note').value||'Wallet',date:new Date().toISOString().slice(0,10)});
 save(); document.getElementById('amount').value='';
 }
-function save(){localStorage.setItem('bossKaiyahV2',JSON.stringify(data));show();}
+function save(){localStorage.setItem('bossKaiyahV3',JSON.stringify(data));show();}
 function del(i){if(confirm('Burahin mo ba to, parekoy?')){data.splice(i,1);save();}}
 function show(){
 let inc=data.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
@@ -95,7 +100,7 @@ let h='';
 data.slice().reverse().forEach((x,idx)=>{
 let ri=data.length-1-idx;
 let amt=x.type=='income'?'+₱'+x.amount.toFixed(2):'-₱'+x.amount.toFixed(2);
-h+=`<tr><td>${x.app}<br><small>${x.start?new Date(x.start).toLocaleString('en-PH',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):x.date}</small></td><td style="color:${x.type=='income'?'green':'red'};font-weight:bold">${amt}</td><td>${x.hours} hrs</td><td><button class="del" onclick="del(${ri})">✕</button></td></tr>`;
+h+=`<tr><td>${x.app}<br><small>${x.date}</small></td><td style="color:${x.type=='income'?'green':'red'};font-weight:bold">${amt}</td><td>${x.hours} hrs<br><small>${formatHours(x.hours)}</small></td><td><button class="del" onclick="del(${ri})">✕</button></td></tr>`;
 });
 document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data, parekoy.</td></tr>';
 }
