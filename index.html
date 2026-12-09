@@ -99,7 +99,8 @@ th{background:#eee}
 <div style="text-align:center;font-weight:bold;margin-bottom:6px">ACCOUNTING SUMMARY</div>
 <div class="accRow"><span>Total Kita</span><b style="color:#2e7d32" id="accInc">₱0.00</b></div>
 <div class="accRow"><span>Total Gastos</span><b style="color:#d32f2f" id="accExp">₱0.00</b></div>
-<div class="accRow highlight"><span>Total Work Hours</span><b id="accHours">0.00 hrs</b></div>
+<div class="accRow highlight"><span>Total Work Hours (Break Hindi Kasama)</span><b id="accHours">0.00 hrs</b></div>
+<div class="accRow"><span>Total Break</span><b id="accBreak">0.00 hrs</b></div>
 <div class="accRow"><span>Bilang ng Transaksyon</span><b id="accCount">0</b></div>
 <div class="accRow"><span>Kita Per Hour</span><b id="accPerHour">₱0.00 / hr</b></div>
 <div class="accRow total" id="accTotalRow"><span>NATIRA</span><b id="accNet">₱0.00</b></div>
@@ -132,21 +133,33 @@ th{background:#eee}
 </div>
 
 <script>
-// ONE-TIME CLEAN - BUBURAHIN LAHAT NG TEST DATA PAG NA-LOAD TONG BAGONG VERSION
-if(!localStorage.getItem('bossCleanV1')){
-localStorage.removeItem('bossKaiyahV3');
-localStorage.removeItem('bossKaiyahHISTORY');
-localStorage.removeItem('bossShift');
-localStorage.removeItem('bossBreakStart');
-localStorage.setItem('bossTotalBreak','0');
-localStorage.setItem('bossNotified','0');
-localStorage.setItem('bossLastPage','main');
-localStorage.setItem('bossCleanV1','1');
-}
 let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]');
 let history=JSON.parse(localStorage.getItem('bossKaiyahHISTORY')||'[]');
 if(history.length==0 && data.length>0){ history=data.slice(); localStorage.setItem('bossKaiyahHISTORY', JSON.stringify(history)); }
 let notifiedAt=parseInt(localStorage.getItem('bossNotified')||'0');
+function getBreakByDate(){ return JSON.parse(localStorage.getItem('bossBreakByDate')||'{}'); }
+function saveBreakByDate(obj){ localStorage.setItem('bossBreakByDate', JSON.stringify(obj)); }
+function getShiftHistory(){ return JSON.parse(localStorage.getItem('bossShiftHistory')||'{}'); }
+function saveShiftHistory(obj){ localStorage.setItem('bossShiftHistory', JSON.stringify(obj)); }
+function calcWorkHours(list){
+let byDate={};
+list.forEach(x=>{ let d=x.date||'unknown'; let h=parseFloat(x.hours||0); if(!byDate[d] || h>byDate[d]) byDate[d]=h; });
+let shiftHist=getShiftHistory();
+let total=0;
+for(let d in byDate){
+if(shiftHist[d]!==undefined){ total+=parseFloat(shiftHist[d]); } else { total+=byDate[d]; }
+}
+return total;
+}
+function calcTotalBreak(list){
+let byDate={};
+list.forEach(x=>{ if(x.date) byDate[x.date]=true; });
+let breakMap=getBreakByDate();
+let total=0;
+for(let d in byDate){ total+=parseFloat(breakMap[d]||0); }
+if(Object.keys(byDate).length==0){ total=parseFloat(localStorage.getItem('bossTotalBreak')||'0'); }
+return total;
+}
 function saveTarget(){let t=parseFloat(document.getElementById('targetInput').value)||0;localStorage.setItem('bossTarget', t.toString());updateTarget();}
 function loadTarget(){let t=localStorage.getItem('bossTarget')||'';document.getElementById('targetInput').value=t;updateTarget();}
 function updateTarget(){
@@ -175,11 +188,13 @@ let expList=filtered.filter(x=>x.type=='expense');
 let inc=incList.reduce((s,x)=>s+x.amount,0);
 let exp=expList.reduce((s,x)=>s+x.amount,0);
 let net=inc-exp;
-let totalHours=incList.reduce((s,x)=>s+parseFloat(x.hours||0),0);
+let totalHours=calcWorkHours(incList);
+let totalBreak=calcTotalBreak(filtered);
 let perHour=totalHours>0?inc/totalHours:0;
 document.getElementById('accInc').innerText='₱'+inc.toFixed(2);
 document.getElementById('accExp').innerText='₱'+exp.toFixed(2);
 document.getElementById('accHours').innerText=totalHours.toFixed(2)+' hrs';
+document.getElementById('accBreak').innerText=totalBreak.toFixed(2)+' hrs';
 document.getElementById('accCount').innerText=filtered.length;
 document.getElementById('accPerHour').innerText='₱'+perHour.toFixed(2)+' / hr';
 ['accInc2'].forEach(id=>document.getElementById(id).innerText='₱'+inc.toFixed(2));
@@ -203,8 +218,9 @@ if(!history.length) return alert('Wala pang data.');
 let inc=history.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
 let exp=history.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
 let net=inc-exp;
-let totalHours=history.filter(x=>x.type=='income').reduce((s,x)=>s+parseFloat(x.hours||0),0);
-let csv="KITA MONITORING - ARCHIVE\n\nTOTAL KITA,"+inc.toFixed(2)+"\nTOTAL GASTOS,"+exp.toFixed(2)+"\nNATIRA,"+net.toFixed(2)+"\nTOTAL WORKING HOURS,"+totalHours.toFixed(2)+" hrs\n\n";
+let totalHours=calcWorkHours(history.filter(x=>x.type=='income'));
+let totalBreak=calcTotalBreak(history);
+let csv="KITA MONITORING - ARCHIVE\n\nTOTAL KITA,"+inc.toFixed(2)+"\nTOTAL GASTOS,"+exp.toFixed(2)+"\nNATIRA,"+net.toFixed(2)+"\nTOTAL WORKING HOURS (BREAK HINDI KASAMA),"+totalHours.toFixed(2)+" hrs\nTOTAL BREAK,"+totalBreak.toFixed(2)+" hrs\n\n";
 csv+="KITA TABLE\nPetsa,App,Kita,Oras\n";
 history.filter(x=>x.type=='income').forEach(x=>{csv+=`${x.date},${x.app},${x.amount},${x.hours}\n`;});
 csv+=`TOTAL KITA,,${inc.toFixed(2)}\n\nGASTOS TABLE\nPetsa,App,Gastos\n`;
@@ -216,14 +232,14 @@ function saveShift(){localStorage.setItem('bossShift',JSON.stringify({start:docu
 function loadShift(){let s=JSON.parse(localStorage.getItem('bossShift')||'{}');if(s.start) document.getElementById('startTime').value=s.start;if(s.end) document.getElementById('endTime').value=s.end;if(s.totalBreak) localStorage.setItem('bossTotalBreak',s.totalBreak);if(s.breakStart) localStorage.setItem('bossBreakStart',s.breakStart);}
 function getBreakHours(){let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0');let bs=localStorage.getItem('bossBreakStart');if(bs){total+=(new Date()-new Date(bs))/3600000;}return total;}
 function isOnBreak(){return !!localStorage.getItem('bossBreakStart');}
-function toggleBreak(){let start=document.getElementById('startTime').value;if(!start) return alert('Mag TIME-IN muna.');if(document.getElementById('endTime').value) return alert('Naka TIME-OUT na.');if(isOnBreak()){let bs=new Date(localStorage.getItem('bossBreakStart'));let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0')+(new Date()-bs)/3600000;localStorage.setItem('bossTotalBreak',total.toString());localStorage.removeItem('bossBreakStart');alert('Balik trabaho na! Naka-pahinga ka ng '+formatHours((new Date()-bs)/3600000));}else{localStorage.setItem('bossBreakStart',new Date().toISOString());alert('Pahinga muna. Naka-pause na yung oras mo.');}saveShift();}
-function updateLock(){let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;let onBreak=isOnBreak();let isWorking=start&&!end&&!onBreak;let btns=['btnKita','btnGastos'];btns.forEach(id=>{document.getElementById(id).disabled=!isWorking;});let breakBtn=document.getElementById('btnBreak');breakBtn.disabled=!start||!!end;breakBtn.innerText=onBreak?'▶ RESUME':'☕ BREAK';breakBtn.style.background=onBreak?'#2e7d32':'#ff9800';let lock=document.getElementById('lockMsg');let live=document.getElementById('liveBox');if(!start){lock.style.display='block';lock.innerText='Naka-lock. Mag TIME-IN muna.';live.className='live';}else if(end){lock.style.display='block';lock.innerText='Tapos na shift. Pindutin mo NEW SHIFT.';live.className='live done';}else if(onBreak){lock.style.display='block';lock.innerText='Naka-BREAK. Naka-pause yung oras.';live.className='live break';}else{lock.style.display='none';live.className='live on';}let bi=document.getElementById('breakInfo');let tb=parseFloat(localStorage.getItem('bossTotalBreak')||'0');if(tb>0||onBreak){bi.style.display='block';bi.innerText='Total Break: '+formatHours(getBreakHours());}else{bi.style.display='none';}}
+function toggleBreak(){let start=document.getElementById('startTime').value;if(!start) return alert('Mag TIME-IN muna.');if(document.getElementById('endTime').value) return alert('Naka TIME-OUT na.');if(isOnBreak()){let bs=new Date(localStorage.getItem('bossBreakStart'));let dur=(new Date()-bs)/3600000;let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0')+dur;localStorage.setItem('bossTotalBreak',total.toString());localStorage.removeItem('bossBreakStart');let d=new Date().toISOString().slice(0,10);let bm=getBreakByDate();bm[d]=(parseFloat(bm[d]||0)+dur);saveBreakByDate(bm);alert('Balik trabaho na! Naka-pahinga ka ng '+formatHours(dur));}else{localStorage.setItem('bossBreakStart',new Date().toISOString());alert('Pahinga muna. Naka-pause na yung oras mo.');}saveShift();}
+function updateLock(){let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;let onBreak=isOnBreak();let isWorking=start&&!end&&!onBreak;let btns=['btnKita','btnGastos'];btns.forEach(id=>{document.getElementById(id).disabled=!isWorking;});let breakBtn=document.getElementById('btnBreak');breakBtn.disabled=!start||!!end;breakBtn.innerText=onBreak?'▶ RESUME':'☕ BREAK';breakBtn.style.background=onBreak?'#2e7d32':'#ff9800';let lock=document.getElementById('lockMsg');let live=document.getElementById('liveBox');if(!start){lock.style.display='block';lock.innerText='Naka-lock. Mag TIME-IN muna.';live.className='live';}else if(end){lock.style.display='block';lock.innerText='Tapos na shift. Pindutin mo NEW SHIFT.';live.className='live done';}else if(onBreak){lock.style.display='block';lock.innerText='Naka-BREAK. Naka-pause yung oras.';live.className='live break';}else{lock.style.display='none';live.className='live on';}let bi=document.getElementById('breakInfo');let tb=parseFloat(localStorage.getItem('bossTotalBreak')||'0');if(tb>0||onBreak){bi.style.display='block';bi.innerText='Total Break: '+formatHours(getBreakHours())+' - Hindi kasama sa work hours';}else{bi.style.display='none';}}
 function startNow(){let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());document.getElementById('startTime').value=now.toISOString().slice(0,16);document.getElementById('endTime').value='';localStorage.removeItem('bossBreakStart');localStorage.setItem('bossTotalBreak','0');localStorage.setItem('bossNotified','0');notifiedAt=0;saveShift();}
-function endNow(){if(!document.getElementById('startTime').value) return alert('Mag TIME-IN muna.');if(isOnBreak()){alert('Naka-BREAK ka pa. Mag RESUME ka muna.');return;}let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());document.getElementById('endTime').value=now.toISOString().slice(0,16);saveShift();}
+function endNow(){if(!document.getElementById('startTime').value) return alert('Mag TIME-IN muna.');if(isOnBreak()){alert('Naka-BREAK ka pa. Mag RESUME ka muna.');return;}let now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());document.getElementById('endTime').value=now.toISOString().slice(0,16);let work=getAutoHours();let d=new Date().toISOString().slice(0,10);let sh=getShiftHistory();sh[d]=work;saveShiftHistory(sh);saveShift();}
 function clearShift(){if(!confirm('Mag NEW SHIFT? Yung CURRENT lang yung mag-ZERO. Yung ARCHIVE, hindi mabubura.')) return;data=[];localStorage.setItem('bossKaiyahV3', JSON.stringify(data));localStorage.removeItem('bossShift');localStorage.removeItem('bossBreakStart');localStorage.setItem('bossTotalBreak','0');localStorage.setItem('bossNotified','0');notifiedAt=0;document.getElementById('startTime').value='';document.getElementById('endTime').value='';saveShift();show();updateTarget();alert('Bagong shift na.');}
 function getAutoHours(){let s=document.getElementById('startTime').value;if(!s) return 0;let start=new Date(s);let e=document.getElementById('endTime').value;let end=e?new Date(e):new Date();let h=(end-start)/3600000-getBreakHours();return h>0?parseFloat(h.toFixed(2)):0;}
 function formatHours(h){let hrs=Math.floor(h);let mins=Math.round((h-hrs)*60);if(mins==60){hrs++;mins=0;}return hrs+" hrs "+mins+" mins";}
-function updateLive(){let s=document.getElementById('startTime').value;let box=document.getElementById('liveBox');if(!s){box.innerText='HINDI PA NAKA TIME-IN';return;}let h=getAutoHours();let e=document.getElementById('endTime').value;let notify=document.getElementById('notifyBox');if(isOnBreak()){let bs=new Date(localStorage.getItem('bossBreakStart'));let bh=(new Date()-bs)/3600000;box.innerText='NAKA-BREAK! Pahinga: '+formatHours(bh)+' - Work: '+h.toFixed(2)+' hrs';notify.style.display='none';return;}if(e){box.innerText='TIME OUT NA! Total Work: '+formatHours(h)+' ('+h.toFixed(2)+' hrs) - Break: '+formatHours(getBreakHours());notify.style.display='none';}else{box.innerText='NAKA TIME-IN! LIVE WORK: '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';let milestone=Math.floor(h/5);if(milestone>0&&milestone>notifiedAt){notifiedAt=milestone;localStorage.setItem('bossNotified',milestone.toString());notify.style.display='block';notify.innerText=(milestone*5)+' HOURS KA NA! PAHINGA MUNA! Pindutin mo BREAK.';}else if(milestone==0){notify.style.display='none';}}}
+function updateLive(){let s=document.getElementById('startTime').value;let box=document.getElementById('liveBox');if(!s){box.innerText='HINDI PA NAKA TIME-IN';return;}let h=getAutoHours();let e=document.getElementById('endTime').value;let notify=document.getElementById('notifyBox');if(isOnBreak()){let bs=new Date(localStorage.getItem('bossBreakStart'));let bh=(new Date()-bs)/3600000;box.innerText='NAKA-BREAK! Pahinga: '+formatHours(bh)+' - Work (break hindi kasama): '+h.toFixed(2)+' hrs';notify.style.display='none';return;}if(e){box.innerText='TIME OUT NA! Total Work (break hindi kasama): '+formatHours(h)+' ('+h.toFixed(2)+' hrs) - Break: '+formatHours(getBreakHours());notify.style.display='none';}else{box.innerText='NAKA TIME-IN! LIVE WORK (break hindi kasama): '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';let milestone=Math.floor(h/5);if(milestone>0&&milestone>notifiedAt){notifiedAt=milestone;localStorage.setItem('bossNotified',milestone.toString());notify.style.display='block';notify.innerText=(milestone*5)+' HOURS KA NA! PAHINGA MUNA! Pindutin mo BREAK.';}else if(milestone==0){notify.style.display='none';}}}
 setInterval(()=>{updateLive();updateLock();},1000);
 function quickAdd(type){let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;if(!start) return alert('Mag TIME-IN muna.');if(end) return alert('Naka TIME-OUT na.');if(isOnBreak()) return alert('Naka-BREAK. Mag RESUME muna.');let app=type=='income'?document.getElementById('kitaApp').value:document.getElementById('gastosApp').value;let amt=prompt(type=='income'?'Magkano KITA?':'Magkano GASTOS?');if(!amt) return;let entry={app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:'',note:'Auto',date:new Date().toISOString().slice(0,10)};data.push(entry);history.push(entry);save();}
 function save(){localStorage.setItem('bossKaiyahV3',JSON.stringify(data));localStorage.setItem('bossKaiyahHISTORY',JSON.stringify(history));show();updateTarget();}
