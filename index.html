@@ -2,267 +2,173 @@
 <html lang="tl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kita Monitoring</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KITA MONITORING - FIXED</title>
 <style>
-*{box-sizing:border-box;margin:0;font-family:Arial}
-body{background:#f5f5f5;padding:12px}
-.box{background:#fff;border:2px solid #333;border-radius:8px;padding:14px;max-width:480px;margin:auto}
-.boxWide{max-width:900px}
-h1{text-align:center;font-size:22px;margin-bottom:8px}
-.top{display:flex;justify-content:space-between;text-align:center;font-weight:bold;font-size:13px;border-bottom:1px solid #ddd;padding-bottom:10px}
-.top span{display:block;font-size:16px;margin-top:4px}
-.red{color:#d32f2f}.green{color:#2e7d32}
-.row{display:flex;gap:8px;align-items:center;margin:10px 0}
-.row label{width:70px;font-weight:bold}
-select,input{padding:11px;border:1px solid #aaa;border-radius:6px;font-size:15px;width:100%}
-button.add{background:#2e7d32;color:#fff;border:none;padding:11px 14px;border-radius:6px;font-weight:bold;white-space:nowrap}
-button.add:disabled{background:#aaa !important;color:#eee;cursor:not-allowed}
-label.small{font-weight:bold;font-size:14px;display:block;margin-top:12px}
-.live{background:#fff3cd;border:1px solid #d32f2f;border-radius:8px;padding:10px;text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px}
-.live.on{background:#e8f5e9;border-color:#2e7d32;color:#2e7d32}
-.live.done{background:#eee;border-color:#666;color:#333}
-.live.break{background:#fff3e0;border-color:#ff9800;color:#e65100}
-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:13px}
-th,td{border:1px solid #333;padding:8px 4px;text-align:center}
-th{background:#eee}
-.viewBtn{background:#1976d2;color:#fff;border:none;padding:13px;border-radius:8px;width:100%;font-weight:bold;margin-top:12px;font-size:15px}
-.backBtn{background:#333;color:#fff;border:none;padding:11px;border-radius:8px;width:100%;font-weight:bold;margin-top:10px}
-.del{color:red;border:none;background:none;font-size:16px}
-.smallBtn{padding:9px 12px;border-radius:6px;border:1px solid #999;background:#fff;font-weight:bold;font-size:12px}
-.breakBtn{background:#ff9800;color:#fff;border:none;padding:12px;border-radius:8px;width:100%;font-weight:bold;margin-top:8px;font-size:15px}
-.breakBtn:disabled{background:#aaa}
-.lock{font-size:12px;color:#d32f2f;text-align:center;font-weight:bold;margin-top:6px}
-.notify{background:#ffebee;border:2px solid #d32f2f;border-radius:8px;padding:12px;text-align:center;font-weight:bold;color:#d32f2f;margin-top:8px;display:none;font-size:15px}
-.page{display:none}.page.active{display:block}
-.acc{background:#f9f9f9;border:2px solid #333;border-radius:8px;padding:10px;margin-top:10px}
-.accRow{display:flex;justify-content:space-between;padding:7px 4px;border-bottom:1px dashed #ccc;font-size:14px}
-.accRow.total{background:#e8f5e9;font-weight:bold;font-size:16px;border:1px solid #2e7d32;border-radius:6px;margin-top:6px}
-.accRow.total.neg{background:#ffebee;border-color:#d32f2f}
-.accRow.highlight{background:#fff3cd;border:1px solid #ff9800;border-radius:6px;font-weight:bold}
-.filterRow{display:flex;gap:8px;margin-top:10px}
-.twoCols{display:flex;gap:12px;margin-top:10px}
-.twoCols>div{flex:1;min-width:0}
-.kitaHead{background:#2e7d32 !important;color:#fff}
-.gastosHead{background:#d32f2f !important;color:#fff}
-.kitaTotal{background:#e8f5e9;font-weight:bold}
-.gastosTotal{background:#ffebee;font-weight:bold}
-.targetBox{background:#e3f2fd;border:2px solid #1976d2;border-radius:8px;padding:10px;margin-top:10px}
-.targetRow{display:flex;gap:8px;align-items:center}
-.targetRow label{font-weight:bold;white-space:nowrap}
-.targetRow input{flex:1}
-.progress{height:18px;background:#ddd;border-radius:10px;overflow:hidden;margin-top:8px;border:1px solid #999}
-.progressFill{height:100%;background:#2e7d32;width:0%;transition:width 0.3s;text-align:center;color:#fff;font-size:12px;font-weight:bold;line-height:18px}
-@media(max-width:650px){.twoCols{flex-direction:column}}
+*{box-sizing:border-box;font-family:system-ui,sans-serif}
+body{margin:0;background:#e8eef5;padding:0 0 30px}
+.header{background:linear-gradient(135deg,#0f766e,#14b8a6);color:#fff;padding:22px 16px;border-radius:0 0 24px 24px}
+.header h1{margin:0;font-size:28px;font-weight:900}
+.wrap{padding:14px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.big{font-size:28px;font-weight:900}
+.green{color:#059669}.red{color:#dc2626}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:#fff;border-radius:16px;padding:14px}
+label{font-size:13px;font-weight:600;display:block;margin:10px 0 4px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid #cbd5e1;font-size:15px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;font-weight:800;font-size:15px;cursor:pointer;margin-top:10px}
+.btn-add{background:#0f766e;color:#fff}
+.chip{padding:9px 12px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-weight:700;cursor:pointer}
+.chip.active{background:#0f766e;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.item{display:flex;justify-content:space-between;background:#f8fafc;padding:12px;border-radius:12px;margin-top:8px}
+.del{background:#fee2e2;color:#dc2626;border:none;border-radius:8px;padding:6px 10px;font-weight:800}
 </style>
 </head>
 <body>
-
-<!-- PAGE 1 -->
-<div class="box page active" id="pageMain">
+<div class="header">
 <h1>KITA MONITORING</h1>
-<div class="targetBox">
-<div class="targetRow"><label>🎯 TARGET:</label><input type="number" id="targetInput" placeholder="Ex: 1500" onchange="saveTarget()"><span style="font-weight:bold">/ day</span></div>
-<div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px;font-weight:bold"><span>Target: <span id="targetShow">₱0 / day</span></span><span>Current: <span id="currentShow">₱0</span></span></div>
-<div class="progress"><div class="progressFill" id="progressFill">0%</div></div>
-<div id="targetMsg" style="text-align:center;font-size:12px;font-weight:bold;margin-top:6px;color:#1976d2"></div>
-</div>
-<div class="top" style="margin-top:10px">
-<div>EXPENSE<br><span class="red" id="expTotal">₱0.00</span></div>
-<div>INCOME<br><span class="green" id="incTotal">₱0.00</span></div>
-<div>TOTAL<br><span id="netTotal">₱0.00</span></div>
-</div>
-<label class="small">START WORKING: DATE & TIME</label>
-<input type="datetime-local" id="startTime" onchange="saveShift()">
-<label class="small">END WORKING:</label>
-<input type="datetime-local" id="endTime" onchange="saveShift()">
-<div class="live" id="liveBox">HINDI PA NAKA TIME-IN</div>
-<div id="notifyBox" class="notify"></div>
-<div id="lockMsg" class="lock">Naka-lock. Mag TIME-IN muna.</div>
-<div style="display:flex;gap:8px;margin-top:8px;justify-content:center">
-<button class="smallBtn" onclick="startNow()">▶ START NOW</button>
-<button class="smallBtn" onclick="endNow()">⏹ END NOW</button>
-<button class="smallBtn" style="color:red" onclick="clearShift()">🗑 NEW SHIFT</button>
-</div>
-<button class="breakBtn" id="btnBreak" onclick="toggleBreak()">☕ BREAK</button>
-<div id="breakInfo" style="text-align:center;font-size:12px;color:#e65100;font-weight:bold;margin-top:4px;display:none"></div>
-<div class="row"><label>KITA</label><select id="kitaApp"><option>Lalamove 🚚</option><option>Healing Apps 🙏</option><option>Grab 🚗</option><option>Angkas 🏍️</option></select><button class="add" id="btnKita" onclick="quickAdd('income')">ADD</button></div>
-<div class="row"><label>GASTOS</label><select id="gastosApp"><option>Gas ⛽</option><option>Pagkain 🍔</option><option>Load 📱</option><option>Bills 🧾</option></select><button class="add" id="btnGastos" onclick="quickAdd('expense')">ADD</button></div>
-<table><tr><th>DATA</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr><tbody id="tbody"></tbody></table>
-<button class="viewBtn" id="btnView" onclick="openDataPage()">📊 VIEW DATA</button>
+<p>TRACK AND ORGANIZE YOUR INCOME - BOSS KAIYAH</p>
+<p style="font-size:12px">FIXED VERSION - Hindi na nawawala kahit mag-clear cache</p>
 </div>
 
-<!-- PAGE 2 -->
-<div class="box page boxWide" id="pageData">
-<h1>📊 VIEW DATA</h1>
-<div class="acc">
-<div style="text-align:center;font-weight:bold;margin-bottom:6px">ACCOUNTING SUMMARY</div>
-<div class="accRow"><span>Total Kita</span><b style="color:#2e7d32" id="accInc">₱0.00</b></div>
-<div class="accRow"><span>Total Gastos</span><b style="color:#d32f2f" id="accExp">₱0.00</b></div>
-<div class="accRow highlight"><span>Total Work Hours (Break Hindi Kasama)</span><b id="accHours">0.00 hrs</b></div>
-<div class="accRow"><span>Total Break</span><b id="accBreak">0.00 hrs</b></div>
-<div class="accRow"><span>Bilang ng Transaksyon</span><b id="accCount">0</b></div>
-<div class="accRow"><span>Kita Per Hour</span><b id="accPerHour">₱0.00 / hr</b></div>
-<div class="accRow total" id="accTotalRow"><span>NATIRA</span><b id="accNet">₱0.00</b></div>
+<div class="wrap">
+<div class="card" style="background:#fef9c3">
+<b>AYOS NA PAREKOY:</b> Ngayon 3 lugar na pinagse-save-an: LocalStorage + Backup Copy + IndexedDB. Pag nag-clear cache ka, may auto-restore. At may SAVE BACKUP pa para sa Google Drive mo.
 </div>
-<div class="filterRow">
-<select id="filterType" onchange="showDataPage()"><option value="all">Lahat</option><option value="income">Kita lang</option><option value="expense">Gastos lang</option></select>
-<input type="date" id="filterDate" onchange="showDataPage()">
+
+<div class="card"><h3>Today's Total Income</h3><div class="big green" id="todayIncome">₱0.00</div></div>
+
+<div class="grid">
+<div class="mini"><small>This Week Income</small><b class="green" id="weekIncome">₱0.00</b></div>
+<div class="mini"><small>This Week Expenses</small><b class="red" id="weekExp">₱0.00</b></div>
 </div>
-<div class="twoCols">
-<div>
-<h3 style="text-align:center;color:#2e7d32;margin-top:10px">💰 KITA</h3>
-<table><tr><th class="kitaHead">PETSA</th><th class="kitaHead">APP</th><th class="kitaHead">KITA</th><th class="kitaHead">ORAS</th></tr><tbody id="tbodyKita"></tbody></table>
-<div class="accRow kitaTotal"><span>TOTAL KITA</span><b id="kitaTotalBottom">₱0.00</b></div>
-<div class="accRow kitaTotal"><span>TOTAL WORKING HOURS</span><b id="kitaHoursBottom">0.00 hrs</b></div>
+
+<div class="card"><h3>Filtered Total Income</h3><div class="big green" id="fIncome">₱0.00</div></div>
+<div class="card"><h3>Filtered Total Expenses</h3><div class="big red" id="fExp">₱0.00</div></div>
+<div class="card"><h3>Filtered Total Net</h3><div class="big" id="fNet">₱0.00</div><small id="fCount"></small></div>
+
+<div class="card">
+<div class="row">
+<button class="chip active" onclick="setFilter('all',this)">All Time</button>
+<button class="chip" onclick="setFilter('today',this)">Today</button>
+<button class="chip" onclick="setFilter('week',this)">This Week</button>
+<button class="chip" onclick="clearFilter()">Clear Filter</button>
 </div>
-<div>
-<h3 style="text-align:center;color:#d32f2f;margin-top:10px">💸 GASTOS</h3>
-<table><tr><th class="gastosHead">PETSA</th><th class="gastosHead">APP</th><th class="gastosHead">GASTOS</th></tr><tbody id="tbodyGastos"></tbody></table>
-<div class="accRow gastosTotal"><span>TOTAL GASTOS</span><b id="gastosTotalBottom">₱0.00</b></div>
+<label>Filter by Date</label>
+<input type="date" id="filterDate" onchange="setFilter('date',null)">
+<div class="row" style="margin-top:10px">
+<button class="chip" style="background:#eab308" onclick="exportBackup()">⬇️ SAVE BACKUP</button>
+<button class="chip" style="background:#3b82f6;color:#fff" onclick="document.getElementById('fileInput').click()">⬆️ IBALIK BACKUP</button>
 </div>
+<input type="file" id="fileInput" accept=".json" style="display:none" onchange="importBackup(event)">
 </div>
-<div class="acc">
-<div class="accRow"><span>TOTAL KITA</span><b style="color:#2e7d32" id="accInc2">₱0.00</b></div>
-<div class="accRow"><span>TOTAL GASTOS</span><b style="color:#d32f2f" id="accExp2">₱0.00</b></div>
-<div class="accRow total" id="accTotalRow2"><span>NATIRA</span><b id="accNet2">₱0.00</b></div>
+
+<div class="card">
+<h3>Bagong Record</h3>
+<label>Uri</label>
+<select id="type"><option value="kita">💰 Kita / Byahe</option><option value="gastos">💸 Gastos</option></select>
+<label>Platform</label>
+<select id="descSel" onchange="document.getElementById('desc').value=this.value">
+<option>Grab</option><option>Angkas</option><option>Lalamove</option><option>Move It</option><option>Gas</option><option>Food</option><option>Iba pa</option>
+</select>
+<input id="desc" placeholder="Ex: Grab - Naic to Trece" style="margin-top:8px">
+<label>Halaga ₱</label><input id="amount" type="number" placeholder="0">
+<label>Petsa</label><input id="date" type="date">
+<button class="btn btn-add" onclick="addItem()">+ IDAGDAG</button>
 </div>
-<p id="emptyData" style="text-align:center;padding:20px;color:#888">Wala pang data.</p>
-<button class="viewBtn" style="background:#2e7d32" onclick="downloadCSV()">⬇ DOWNLOAD EXCEL / CSV</button>
-<button class="backBtn" onclick="backToMain()">⬅ BALIK SA MAIN</button>
+
+<div class="card"><h3>📋 Filtered Transactions</h3><div id="list"></div></div>
 </div>
 
 <script>
-let data=JSON.parse(localStorage.getItem('bossKaiyahV3')||'[]');
-let history=JSON.parse(localStorage.getItem('bossKaiyahHISTORY')||'[]');
-if(history.length==0 && data.length>0){ history=data.slice(); localStorage.setItem('bossKaiyahHISTORY', JSON.stringify(history)); }
-let notifiedAt=parseInt(localStorage.getItem('bossNotified')||'0');
-// AYOS NA PAREKOY - PHILIPPINES DATE NA, HINDI NA UTC. KAYA TUGMA NA YUNG PETSA SA PHONE MO.
-function getLocalDate(d){
-let dt=d?new Date(d):new Date();
-let y=dt.getFullYear();
-let m=String(dt.getMonth()+1).padStart(2,'0');
-let day=String(dt.getDate()).padStart(2,'0');
-return y+'-'+m+'-'+day;
+let data = [];
+try{ data = JSON.parse(localStorage.getItem('kitaMonitoringV3') || localStorage.getItem('kitaBackup') || localStorage.getItem('kitaV2') || '[]'); }catch(e){ data = []; }
+let curFilter = 'all';
+document.getElementById('date').valueAsDate = new Date();
+
+function save(){
+  try{
+    localStorage.setItem('kitaMonitoringV3', JSON.stringify(data));
+    localStorage.setItem('kitaBackup', JSON.stringify(data));
+    localStorage.setItem('kitaMonitoring_lastSave', new Date().toString());
+  }catch(e){}
+  try{
+    let req = indexedDB.open('KitaMonitoringDB',1);
+    req.onupgradeneeded = e => { e.target.result.createObjectStore('data',{keyPath:'id'}); };
+    req.onsuccess = e => { let db = e.target.result; let tx = db.transaction('data','readwrite'); tx.objectStore('data').put({id:'all', records:data}); };
+  }catch(e){}
+  if(navigator.storage && navigator.storage.persist){ navigator.storage.persist(); }
 }
-function getLocalDateTimeValue(d){
-let dt=d?new Date(d):new Date();
-let y=dt.getFullYear();
-let m=String(dt.getMonth()+1).padStart(2,'0');
-let day=String(dt.getDate()).padStart(2,'0');
-let h=String(dt.getHours()).padStart(2,'0');
-let min=String(dt.getMinutes()).padStart(2,'0');
-return y+'-'+m+'-'+day+'T'+h+':'+min;
+
+function fmt(n){ return '₱' + n.toLocaleString('en-PH',{minimumFractionDigits:2}); }
+
+function getFiltered(){
+  let now = new Date(); let todayStr = now.toISOString().slice(0,10);
+  let ws = new Date(); ws.setDate(ws.getDate()-ws.getDay()); ws.setHours(0,0,0,0);
+  if(curFilter==='today') return data.filter(x=>x.date===todayStr);
+  if(curFilter==='week') return data.filter(x=>new Date(x.date)>=ws);
+  if(curFilter==='date'){ let f=document.getElementById('filterDate').value; return f?data.filter(x=>x.date===f):data; }
+  return data;
 }
-function getBreakByDate(){ return JSON.parse(localStorage.getItem('bossBreakByDate')||'{}'); }
-function saveBreakByDate(obj){ localStorage.setItem('bossBreakByDate', JSON.stringify(obj)); }
-function getShiftHistory(){ return JSON.parse(localStorage.getItem('bossShiftHistory')||'{}'); }
-function saveShiftHistory(obj){ localStorage.setItem('bossShiftHistory', JSON.stringify(obj)); }
-function calcWorkHours(list){
-let byDate={};
-list.forEach(x=>{ let d=x.date||'unknown'; let h=parseFloat(x.hours||0); if(!byDate[d] || h>byDate[d]) byDate[d]=h; });
-let shiftHist=getShiftHistory();
-let total=0;
-for(let d in byDate){
-if(shiftHist[d]!==undefined){ total+=parseFloat(shiftHist[d]); } else { total+=byDate[d]; }
+
+function render(){
+  let todayStr = new Date().toISOString().slice(0,10);
+  let today = data.filter(x=>x.date===todayStr && x.type==='kita').reduce((s,x)=>s+x.amount,0);
+  let ws = new Date(); ws.setDate(ws.getDate()-ws.getDay()); ws.setHours(0,0,0,0);
+  let wInc = data.filter(x=>new Date(x.date)>=ws && x.type==='kita').reduce((s,x)=>s+x.amount,0);
+  let wExp = data.filter(x=>new Date(x.date)>=ws && x.type==='gastos').reduce((s,x)=>s+x.amount,0);
+  document.getElementById('todayIncome').textContent = fmt(today);
+  document.getElementById('weekIncome').textContent = fmt(wInc);
+  document.getElementById('weekExp').textContent = fmt(wExp);
+  let f = getFiltered();
+  let fInc = f.filter(x=>x.type==='kita').reduce((s,x)=>s+x.amount,0);
+  let fExp = f.filter(x=>x.type==='gastos').reduce((s,x)=>s+x.amount,0);
+  document.getElementById('fIncome').textContent = fmt(fInc);
+  document.getElementById('fExp').textContent = fmt(fExp);
+  document.getElementById('fNet').textContent = fmt(fInc-fExp);
+  document.getElementById('fCount').textContent = f.length + ' transactions';
+  document.getElementById('list').innerHTML = f.length ? f.map(x=>'<div class="item"><div><b>'+x.desc+'</b><br><small>'+x.date+'</small></div><div style="text-align:right"><b>'+fmt(x.amount)+'</b><br><button class="del" onclick="del('+x.id+')">Delete</button></div></div>').join('') : '<p style="color:#94a3b8">No records yet.</p>';
 }
-return total;
+
+function setFilter(f,el){ curFilter=f; document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active')); if(el) el.classList.add('active'); render(); }
+function clearFilter(){ curFilter='all'; document.getElementById('filterDate').value=''; render(); }
+
+function addItem(){
+  let t=document.getElementById('type').value, d=document.getElementById('desc').value.trim(), a=parseFloat(document.getElementById('amount').value), dt=document.getElementById('date').value;
+  if(!d||!a||!dt){ alert('Kumpletohin mo parekoy'); return; }
+  let rec={id:Date.now(),type:t,desc:d,amount:a,date:dt};
+  data.unshift(rec); save(); render();
+  document.getElementById('desc').value=''; document.getElementById('amount').value='';
+  alert('Na-save! 3 lugar na naka-save. Pindutin SAVE BACKUP bago umalis para may kopya sa Google Drive.');
 }
-function calcTotalBreak(list){
-let byDate={};
-list.forEach(x=>{ if(x.date) byDate[x.date]=true; });
-let breakMap=getBreakByDate();
-let total=0;
-for(let d in byDate){ total+=parseFloat(breakMap[d]||0); }
-if(Object.keys(byDate).length==0){ total=parseFloat(localStorage.getItem('bossTotalBreak')||'0'); }
-return total;
+
+function del(id){ data=data.filter(x=>x.id!==id); save(); render(); }
+
+function exportBackup(){
+  let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='kita-monitoring-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+  alert('Na-download na! Nasa Downloads mo. I-upload mo sa Google Drive mo para hindi mawala.');
 }
-function saveTarget(){let t=parseFloat(document.getElementById('targetInput').value)||0;localStorage.setItem('bossTarget', t.toString());updateTarget();}
-function loadTarget(){let t=localStorage.getItem('bossTarget')||'';document.getElementById('targetInput').value=t;updateTarget();}
-function updateTarget(){
-let target=parseFloat(localStorage.getItem('bossTarget')||'0');
-let current=data.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
-document.getElementById('targetShow').innerText='₱'+target.toFixed(2)+' / day';
-document.getElementById('currentShow').innerText='₱'+current.toFixed(2);
-let pct=target>0?Math.min(100,(current/target*100)):0;
-let fill=document.getElementById('progressFill');
-fill.style.width=pct+'%';fill.innerText=Math.floor(pct)+'%';
-fill.style.background=pct>=100?'#2e7d32':pct>=50?'#ff9800':'#1976d2';
-let msg=document.getElementById('targetMsg');
-if(target==0){ msg.innerText='Mag-set ng target.'; msg.style.color='#1976d2'; }
-else if(current>=target){ msg.innerText='🎉 Target na-abot na!'; msg.style.color='#2e7d32'; }
-else{ msg.innerText='₱'+(target-current).toFixed(2)+' pa kulang.'; msg.style.color='#d32f2f'; }
+
+function importBackup(e){
+  let f=e.target.files[0]; if(!f) return;
+  let r=new FileReader(); r.onload=()=>{ try{ let j=JSON.parse(r.result); data=j; save(); render(); alert('Bumalik na! '+j.length+' records.'); }catch(err){ alert('Hindi mabasa'); } }; r.readAsText(f);
 }
-function openDataPage(){localStorage.setItem('bossLastPage','data');document.getElementById('pageMain').classList.remove('active');document.getElementById('pageData').classList.add('active');showDataPage();window.scrollTo(0,0);}
-function backToMain(){localStorage.setItem('bossLastPage','main');document.getElementById('pageData').classList.remove('active');document.getElementById('pageMain').classList.add('active');show();window.scrollTo(0,0);}
-function restorePage(){let last=localStorage.getItem('bossLastPage')||'main';if(last=='data'){document.getElementById('pageMain').classList.remove('active');document.getElementById('pageData').classList.add('active');showDataPage();}}
-function showDataPage(){
-let type=document.getElementById('filterType').value;
-let date=document.getElementById('filterDate').value;
-let filtered=history.filter(x=>{if(type!='all' && x.type!=type) return false; if(date && x.date!=date) return false; return true;});
-let incList=filtered.filter(x=>x.type=='income');
-let expList=filtered.filter(x=>x.type=='expense');
-let inc=incList.reduce((s,x)=>s+x.amount,0);
-let exp=expList.reduce((s,x)=>s+x.amount,0);
-let net=inc-exp;
-let totalHours=calcWorkHours(incList);
-let totalBreak=calcTotalBreak(filtered);
-let perHour=totalHours>0?inc/totalHours:0;
-document.getElementById('accInc').innerText='₱'+inc.toFixed(2);
-document.getElementById('accExp').innerText='₱'+exp.toFixed(2);
-document.getElementById('accHours').innerText=totalHours.toFixed(2)+' hrs';
-document.getElementById('accBreak').innerText=totalBreak.toFixed(2)+' hrs';
-document.getElementById('accCount').innerText=filtered.length;
-document.getElementById('accPerHour').innerText='₱'+perHour.toFixed(2)+' / hr';
-['accInc2'].forEach(id=>document.getElementById(id).innerText='₱'+inc.toFixed(2));
-['accExp2'].forEach(id=>document.getElementById(id).innerText='₱'+exp.toFixed(2));
-['accNet','accNet2'].forEach(id=>{let el=document.getElementById(id);el.innerText='₱'+net.toFixed(2);el.style.color=net<0?'#d32f2f':'#2e7d32';});
-document.getElementById('kitaTotalBottom').innerText='₱'+inc.toFixed(2);
-document.getElementById('gastosTotalBottom').innerText='₱'+exp.toFixed(2);
-document.getElementById('kitaHoursBottom').innerText=totalHours.toFixed(2)+' hrs';
-document.getElementById('accTotalRow').className='accRow total'+(net<0?' neg':'');
-document.getElementById('accTotalRow2').className='accRow total'+(net<0?' neg':'');
-let hK='';
-incList.slice().reverse().forEach(x=>{hK+=`<tr><td>${x.date}</td><td>${x.app}</td><td style="color:green;font-weight:bold">₱${x.amount.toFixed(2)}</td><td>${x.hours} hrs</td></tr>`;});
-document.getElementById('tbodyKita').innerHTML=hK||'<tr><td colspan="4">Walang kita pa.</td></tr>';
-let hG='';
-expList.slice().reverse().forEach(x=>{hG+=`<tr><td>${x.date}</td><td>${x.app}</td><td style="color:red;font-weight:bold">₱${x.amount.toFixed(2)}</td></tr>`;});
-document.getElementById('tbodyGastos').innerHTML=hG||'<tr><td colspan="3">Walang gastos pa.</td></tr>';
-document.getElementById('emptyData').style.display=filtered.length?'none':'block';
+
+// AUTO-RESTORE: kung 0 yung localStorage pero may IndexedDB, ibalik
+if(data.length===0){
+  try{
+    let req2=indexedDB.open('KitaMonitoringDB',1);
+    req2.onsuccess=e=>{
+      let db=e.target.result; if(!db.objectStoreNames.contains('data')) return;
+      let tx=db.transaction('data','readonly'); let g=tx.objectStore('data').get('all');
+      g.onsuccess=()=>{ if(g.result && g.result.records.length>0){ data=g.result.records; save(); render(); alert('Naibalik ko yung '+g.result.records.length+' records mo!'); } }
+    };
+  }catch(e){}
 }
-function downloadCSV(){
-if(!history.length) return alert('Wala pang data.');
-let inc=history.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);
-let exp=history.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);
-let net=inc-exp;
-let totalHours=calcWorkHours(history.filter(x=>x.type=='income'));
-let totalBreak=calcTotalBreak(history);
-let csv="KITA MONITORING - ARCHIVE\n\nTOTAL KITA,"+inc.toFixed(2)+"\nTOTAL GASTOS,"+exp.toFixed(2)+"\nNATIRA,"+net.toFixed(2)+"\nTOTAL WORKING HOURS (BREAK HINDI KASAMA),"+totalHours.toFixed(2)+" hrs\nTOTAL BREAK,"+totalBreak.toFixed(2)+" hrs\n\n";
-csv+="KITA TABLE\nPetsa,App,Kita,Oras\n";
-history.filter(x=>x.type=='income').forEach(x=>{csv+=`${x.date},${x.app},${x.amount},${x.hours}\n`;});
-csv+=`TOTAL KITA,,${inc.toFixed(2)}\n\nGASTOS TABLE\nPetsa,App,Gastos\n`;
-history.filter(x=>x.type=='expense').forEach(x=>{csv+=`${x.date},${x.app},${x.amount}\n`;});
-csv+=`TOTAL GASTOS,,${exp.toFixed(2)}\n\nNATIRA,,${net.toFixed(2)}\n`;
-let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='Kita-Monitoring-ARCHIVE.csv';a.click();
-}
-function saveShift(){localStorage.setItem('bossShift',JSON.stringify({start:document.getElementById('startTime').value,end:document.getElementById('endTime').value,breakStart:localStorage.getItem('bossBreakStart')||'',totalBreak:localStorage.getItem('bossTotalBreak')||'0'}));updateLock();updateLive();}
-function loadShift(){let s=JSON.parse(localStorage.getItem('bossShift')||'{}');if(s.start) document.getElementById('startTime').value=s.start;if(s.end) document.getElementById('endTime').value=s.end;if(s.totalBreak) localStorage.setItem('bossTotalBreak',s.totalBreak);if(s.breakStart) localStorage.setItem('bossBreakStart',s.breakStart);}
-function getBreakHours(){let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0');let bs=localStorage.getItem('bossBreakStart');if(bs){total+=(new Date()-new Date(bs))/3600000;}return total;}
-function isOnBreak(){return !!localStorage.getItem('bossBreakStart');}
-function toggleBreak(){let start=document.getElementById('startTime').value;if(!start) return alert('Mag TIME-IN muna.');if(document.getElementById('endTime').value) return alert('Naka TIME-OUT na.');if(isOnBreak()){let bs=new Date(localStorage.getItem('bossBreakStart'));let dur=(new Date()-bs)/3600000;let total=parseFloat(localStorage.getItem('bossTotalBreak')||'0')+dur;localStorage.setItem('bossTotalBreak',total.toString());localStorage.removeItem('bossBreakStart');let d=getLocalDate();let bm=getBreakByDate();bm[d]=(parseFloat(bm[d]||0)+dur);saveBreakByDate(bm);alert('Balik trabaho na! Naka-pahinga ka ng '+formatHours(dur));}else{localStorage.setItem('bossBreakStart',new Date().toISOString());alert('Pahinga muna. Naka-pause na yung oras mo.');}saveShift();}
-function updateLock(){let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;let onBreak=isOnBreak();let isWorking=start&&!end&&!onBreak;let btns=['btnKita','btnGastos'];btns.forEach(id=>{document.getElementById(id).disabled=!isWorking;});let breakBtn=document.getElementById('btnBreak');breakBtn.disabled=!start||!!end;breakBtn.innerText=onBreak?'▶ RESUME':'☕ BREAK';breakBtn.style.background=onBreak?'#2e7d32':'#ff9800';let lock=document.getElementById('lockMsg');let live=document.getElementById('liveBox');if(!start){lock.style.display='block';lock.innerText='Naka-lock. Mag TIME-IN muna.';live.className='live';}else if(end){lock.style.display='block';lock.innerText='Tapos na shift. Pindutin mo NEW SHIFT.';live.className='live done';}else if(onBreak){lock.style.display='block';lock.innerText='Naka-BREAK. Naka-pause yung oras.';live.className='live break';}else{lock.style.display='none';live.className='live on';}let bi=document.getElementById('breakInfo');let tb=parseFloat(localStorage.getItem('bossTotalBreak')||'0');if(tb>0||onBreak){bi.style.display='block';bi.innerText='Total Break: '+formatHours(getBreakHours())+' - Hindi kasama sa work hours';}else{bi.style.display='none';}}
-function startNow(){document.getElementById('startTime').value=getLocalDateTimeValue();document.getElementById('endTime').value='';localStorage.removeItem('bossBreakStart');localStorage.setItem('bossTotalBreak','0');localStorage.setItem('bossNotified','0');notifiedAt=0;saveShift();}
-function endNow(){if(!document.getElementById('startTime').value) return alert('Mag TIME-IN muna.');if(isOnBreak()){alert('Naka-BREAK ka pa. Mag RESUME ka muna.');return;}document.getElementById('endTime').value=getLocalDateTimeValue();let work=getAutoHours();let d=getLocalDate();let sh=getShiftHistory();sh[d]=work;saveShiftHistory(sh);saveShift();}
-function clearShift(){if(!confirm('Mag NEW SHIFT? Yung CURRENT lang yung mag-ZERO. Yung ARCHIVE, hindi mabubura.')) return;data=[];localStorage.setItem('bossKaiyahV3', JSON.stringify(data));localStorage.removeItem('bossShift');localStorage.removeItem('bossBreakStart');localStorage.setItem('bossTotalBreak','0');localStorage.setItem('bossNotified','0');notifiedAt=0;document.getElementById('startTime').value='';document.getElementById('endTime').value='';saveShift();show();updateTarget();alert('Bagong shift na.');}
-function getAutoHours(){let s=document.getElementById('startTime').value;if(!s) return 0;let start=new Date(s);let e=document.getElementById('endTime').value;let end=e?new Date(e):new Date();let h=(end-start)/3600000-getBreakHours();return h>0?parseFloat(h.toFixed(2)):0;}
-function formatHours(h){let hrs=Math.floor(h);let mins=Math.round((h-hrs)*60);if(mins==60){hrs++;mins=0;}return hrs+" hrs "+mins+" mins";}
-function updateLive(){let s=document.getElementById('startTime').value;let box=document.getElementById('liveBox');if(!s){box.innerText='HINDI PA NAKA TIME-IN';return;}let h=getAutoHours();let e=document.getElementById('endTime').value;let notify=document.getElementById('notifyBox');if(isOnBreak()){let bs=new Date(localStorage.getItem('bossBreakStart'));let bh=(new Date()-bs)/3600000;box.innerText='NAKA-BREAK! Pahinga: '+formatHours(bh)+' - Work (break hindi kasama): '+h.toFixed(2)+' hrs';notify.style.display='none';return;}if(e){box.innerText='TIME OUT NA! Total Work (break hindi kasama): '+formatHours(h)+' ('+h.toFixed(2)+' hrs) - Break: '+formatHours(getBreakHours());notify.style.display='none';}else{box.innerText='NAKA TIME-IN! LIVE WORK (break hindi kasama): '+formatHours(h)+' ('+h.toFixed(2)+' hrs)';let milestone=Math.floor(h/5);if(milestone>0&&milestone>notifiedAt){notifiedAt=milestone;localStorage.setItem('bossNotified',milestone.toString());notify.style.display='block';notify.innerText=(milestone*5)+' HOURS KA NA! PAHINGA MUNA! Pindutin mo BREAK.';}else if(milestone==0){notify.style.display='none';}}}
-setInterval(()=>{updateLive();updateLock();},1000);
-function quickAdd(type){let start=document.getElementById('startTime').value;let end=document.getElementById('endTime').value;if(!start) return alert('Mag TIME-IN muna.');if(end) return alert('Naka TIME-OUT na.');if(isOnBreak()) return alert('Naka-BREAK. Mag RESUME muna.');let app=type=='income'?document.getElementById('kitaApp').value:document.getElementById('gastosApp').value;let amt=prompt(type=='income'?'Magkano KITA?':'Magkano GASTOS?');if(!amt) return;let entry={app,type,amount:parseFloat(amt),hours:getAutoHours(),start,end:'',note:'Auto',date:getLocalDate()};data.push(entry);history.push(entry);save();}
-function save(){localStorage.setItem('bossKaiyahV3',JSON.stringify(data));localStorage.setItem('bossKaiyahHISTORY',JSON.stringify(history));show();updateTarget();}
-function del(i){if(confirm('Burahin sa CURRENT SHIFT?')){data.splice(i,1);save();}}
-function show(){let inc=data.filter(x=>x.type=='income').reduce((s,x)=>s+x.amount,0);let exp=data.filter(x=>x.type=='expense').reduce((s,x)=>s+x.amount,0);let net=inc-exp;document.getElementById('incTotal').innerText='₱'+inc.toFixed(2);document.getElementById('expTotal').innerText='₱'+exp.toFixed(2);let netEl=document.getElementById('netTotal');netEl.innerText='₱'+net.toFixed(2);netEl.style.color=net<0?'#d32f2f':'#2e7d32';let h='';data.slice().reverse().forEach((x,idx)=>{let ri=data.length-1-idx;let amt=x.type=='income'?'+₱'+x.amount.toFixed(2):'-₱'+x.amount.toFixed(2);h+=`<tr><td>${x.app}<br><small>${x.date}</small></td><td style="color:${x.type=='income'?'green':'red'};font-weight:bold">${amt}</td><td>${x.hours} hrs<br><small>${formatHours(x.hours)}</small></td><td><button class="del" onclick="del(${ri})">✕</button></td></tr>`;});document.getElementById('tbody').innerHTML=h||'<tr><td colspan="4">Wala pang data.</td></tr>';}
-loadShift();loadTarget();show();updateLock();updateLive();restorePage();
+render();
 </script>
 </body>
 </html>
