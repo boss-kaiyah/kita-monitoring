@@ -10,46 +10,36 @@
 h1{text-align:center;margin:0 0 12px;font-size:30px}
 .target-box{border:2px solid #2b7bbb;border-radius:10px;background:#e3f0ff;padding:12px}
 .target-row{display:flex;align-items:center;gap:8px;font-size:21px}
-.target-row input{flex:1;padding:8px 10px;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:21px;border:1px solid #999;border-radius:6px}
+.target-row select{flex:1;padding:8px 10px;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:21px;border:1px solid #999;border-radius:6px;background:#fff}
 .sub-row{display:flex;justify-content:space-between;margin-top:10px;font-size:17px}
 .bar{height:28px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:10px 0 6px}
 .bar>div{height:100%;background:#1a6b2e;color:#fff;text-align:center;line-height:28px;font-size:17px}
 .msg{text-align:center;color:#1a6b2e;font-size:16px}
 .grid3{display:flex;justify-content:space-between;text-align:center;padding:12px 0;border-bottom:1px solid #ddd}
 .grid3 div{flex:1}.grid3 .t{font-size:18px}.grid3 b{font-size:21px}
-.grid2{display:flex;justify-content:space-between;text-align:center;padding:8px 0}
-.grid2 div{flex:1}.grid2 b{font-size:19px}
-.red{color:#d61f1f}.green{color:#1a6b2e}.orange{color:#e67e00}
+.grid2{display:flex;justify-content:space-between;text-align:center;padding:8px 0}.grid2 div{flex:1}.grid2 b{font-size:19px}
+.red{color:#d61f1f}.green{color:#1a6b2e}
 label{font-size:18px;display:block;margin-top:14px}
-input[type="text"],input[type="datetime-local"],select,input[type="number"]{width:100%;padding:12px;margin-top:6px;border:1px solid #999;border-radius:8px;background:#f2f2f2;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:18px}
+input[type="text"],input[type="date"],input[type="datetime-local"],select,input[type="number"],textarea{width:100%;padding:12px;margin-top:6px;border:1px solid #999;border-radius:8px;background:#f2f2f2;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:18px}
 input:disabled{background:#e8e8e8;color:#555}
 .status{border-radius:10px;padding:12px;text-align:center;font-size:20px;margin-top:12px;line-height:1.4}
-.status.off{background:#f2f2f2;color:#555}
-.status.on{background:#e2f5e2;color:#1a6b2e}
-.status.break{background:#fff3cd;color:#8a5a00}
-.btn-row{display:flex;gap:8px;margin-top:12px}
-.btn-row button{flex:1;padding:11px;border:1px solid #999;border-radius:8px;background:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:15px}
+.status.off{background:#f2f2f2;color:#555}.status.on{background:#e2f5e2;color:#1a6b2e}.status.break{background:#fff3cd;color:#8a5a00}
+.btn-row{display:flex;gap:8px;margin-top:12px}.btn-row button{flex:1;padding:11px;border:1px solid #999;border-radius:8px;background:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:15px}
 .btn-break{width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#ff9800;color:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:21px}
 .btn-break.active{background:#c0392b}
-.add-row{display:flex;gap:8px;align-items:center;margin-top:14px}
-.add-row .lbl{font-size:20px;width:85px}
-.add-row select{flex:1}
+.add-row{display:flex;gap:8px;align-items:center;margin-top:14px}.add-row .lbl{font-size:20px;width:85px}.add-row select{flex:1}
 .add-row button{width:78px;padding:13px;border:0;border-radius:8px;background:#1a7a2e;color:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:18px}
 .add-row button:disabled{background:#aaa}
-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}
-th,td{border:1px solid #000;padding:9px;text-align:center}
-th{background:#f2f2f2;font-size:17px}
-.del{color:#d61f1f;font-size:21px;cursor:pointer}
-.small{font-size:14px;font-weight:normal}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:16px}th,td{border:1px solid #000;padding:9px;text-align:center}th{background:#f2f2f2;font-size:17px}
+.del{color:#d61f1f;font-size:21px;cursor:pointer}.small{font-size:14px;font-weight:normal}
 .view-btn{width:100%;margin-top:14px;padding:14px;border:2px solid #000;border-radius:10px;background:#111;color:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:19px}
+.maint-btn{width:100%;margin-top:10px;padding:14px;border:2px solid #000;border-radius:10px;background:#ff9800;color:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:19px}
 .page{display:none}.page.active{display:block}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:99}
-.modal.open{display:flex}
-.modal-box{background:#fff;border:2px solid #000;border-radius:12px;padding:16px;width:90%;max-width:360px}
-.modal-box h3{text-align:center;margin:0 0 10px}
-.modal-box input{font-size:22px;text-align:center}
-.mrow{display:flex;gap:8px;margin-top:12px}.mrow button{flex:1;padding:12px;border-radius:8px;border:1px solid #999;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:18px}
-.ok{background:#1a7a2e;color:#fff;border:0}
+.filter-box{border:2px solid #000;border-radius:10px;padding:12px;margin-top:12px;background:#f9f9f9}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;align-items:center;justify-content:center;z-index:99}.modal.open{display:flex}
+.modal-box{background:#fff;border:2px solid #000;border-radius:12px;padding:16px;width:90%;max-width:360px}.modal-box h3{text-align:center;margin:0 0 10px}.modal-box input{font-size:22px;text-align:center}
+.mrow{display:flex;gap:8px;margin-top:12px}.mrow button{flex:1;padding:12px;border-radius:8px;border:1px solid #999;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:18px}.ok{background:#1a7a2e;color:#fff;border:0}.danger{background:#d61f1f;color:#fff;border:0}
+.maint-card{border:2px solid #000;border-radius:10px;padding:10px;margin-top:10px}.maint-card img{width:100%;border-radius:8px;margin-top:8px}
 </style>
 </head>
 <body>
@@ -57,198 +47,137 @@ th{background:#f2f2f2;font-size:17px}
 <!-- PAGE 1 -->
 <div id="page1" class="page active"><div class="wrap">
 <h1>KITA MONITORING</h1>
-
-<!-- 2. TARGET -->
+<!-- 1. TARGET - DROPDOWN LANG, WALANG TEXTBOX -->
 <div class="target-box">
-<div class="target-row">🎯 TARGET: <input id="target" type="number" value="1500" list="targetList"> / day</div>
-<datalist id="targetList"><option value="1000"></option><option value="1500"></option><option value="2000"></option><option value="2500"></option><option value="3000"></option></datalist>
+<div class="target-row">🎯 TARGET: <select id="target" onchange="onTarget()"><option value="1500" selected>1500</option><option value="2000">2000</option><option value="3000">3000</option></select> / day</div>
 <div class="sub-row"><span id="tLabel">Target: ₱1,500.00 / day</span><span id="cLabel">Current: ₱0.00</span></div>
 <div class="bar"><div id="bar" style="width:0%">0%</div></div>
 <div class="msg" id="targetMsg">Kulang pa ng ₱1,500.00</div>
 </div>
-
-<div class="grid3">
-<div><div class="t">GASTOS</div><b class="red" id="exp">₱0.00</b></div>
-<div><div class="t">KITA</div><b class="green" id="inc">₱0.00</b></div>
-<div><div class="t">TOTAL</div><b class="green" id="tot">₱0.00</b></div>
-</div>
+<div class="grid3"><div><div class="t">GASTOS</div><b class="red" id="exp">₱0.00</b></div><div><div class="t">KITA</div><b class="green" id="inc">₱0.00</b></div><div><div class="t">TOTAL</div><b class="green" id="tot">₱0.00</b></div></div>
 <div class="grid2"><div>HOURS CONSUME</div><div><b id="hoursConsume">0.00 hrs (0 hrs 0 mins)</b></div></div>
-
-<!-- 3-4. START / END -->
-<label>START WORKING: DATE & TIME</label>
-<input id="start" type="text" readonly placeholder="Wala pa - pindutin START NOW">
-<label>END WORKING:</label>
-<input id="end" type="text" readonly disabled placeholder="Wala pa">
-
-<!-- 5. STATUS -->
+<label>START WORKING: DATE & TIME</label><input id="start" type="text" readonly placeholder="Wala pa - pindutin START NOW">
+<label>END WORKING:</label><input id="end" type="text" readonly disabled placeholder="Wala pa">
 <div id="statusBox" class="status off">⚫ OFFLINE<br><span class="small">Hindi pa naka START WORKING</span></div>
-
-<!-- 6-7-8. BUTTONS -->
-<div class="btn-row">
-<button onclick="startWork()">▶ START NOW</button>
-<button onclick="endWork()">⏹ END NOW</button>
-<button onclick="resetAll()" style="color:#d61f1f">🗑 RESET</button>
-</div>
-
-<!-- 9. BREAK -->
+<div class="btn-row"><button onclick="startWork()">▶ START NOW</button><button onclick="endWork()">⏹ END NOW</button><button onclick="openReset()" style="color:#d61f1f">🗑 RESET</button></div>
 <button id="breakBtn" class="btn-break" onclick="toggleBreak()">☕ BREAK</button>
-
-<!-- 10. KITA -->
-<div class="add-row"><div class="lbl">KITA</div>
-<select id="kitaCat"><option>Delivery</option><option>MC Taxi</option><option>Other Income</option></select>
-<button id="kitaBtn" onclick="openPopup('kita')" disabled>ADD</button></div>
-
-<!-- 11. GASTOS -->
-<div class="add-row"><div class="lbl">GASTOS</div>
-<select id="gasCat"><option>Pagkain</option><option>Appliance</option><option>Clothes</option><option>Purchase online</option><option>Bills</option><option>Commission on Healing Apps</option><option>Others</option></select>
-<button onclick="openPopup('gas')">ADD</button></div>
-
-<!-- 12. TABLE -->
-<table><tr><th>DATE & TIME</th><th>AMOUNT</th><th>TRANSACTION</th><th></th></tr>
-<tbody id="listBody"><tr><td colspan="4">Wala pa - mag-ADD ka muna</td></tr></tbody></table>
-
+<div class="add-row"><div class="lbl">KITA</div><select id="kitaCat"><option>Delivery</option><option>MC Taxi</option><option>Other Income</option></select><button id="kitaBtn" onclick="openPopup('kita')" disabled>ADD</button></div>
+<!-- 3. GASOLINA DINAGDAG -->
+<div class="add-row"><div class="lbl">GASTOS</div><select id="gasCat"><option>Pagkain</option><option>Gasolina</option><option>Appliance</option><option>Clothes</option><option>Purchase online</option><option>Bills</option><option>Commission on Healing Apps</option><option>Others</option></select><button onclick="openPopup('gas')">ADD</button></div>
+<table><tr><th>DATE & TIME</th><th>AMOUNT</th><th>TRANSACTION</th><th></th></tr><tbody id="listBody"><tr><td colspan="4">Wala pa - mag-ADD ka muna</td></tr></tbody></table>
 <button class="view-btn" onclick="showPage(2)">VIEW DATA ➜</button>
+<button class="maint-btn" onclick="showPage(3)">🏍 MOTORCYCLE MAINTENANCE ➜</button>
 </div></div>
 
 <!-- PAGE 2 -->
 <div id="page2" class="page"><div class="wrap">
 <h1>VIEW DATA</h1>
+<div style="text-align:center;font-size:14px">History - hindi mabubura pag nag-RESET sa Page 1<br>Saved sa Google Sheets - kahit magpalit ng phone, nandun pa rin</div>
+<div class="filter-box"><b>🔎 FILTER BY DATE LANG</b><label>DATE</label><input id="fDate" type="date" onchange="calc()"><button onclick="clearFilter()" style="width:100%;margin-top:10px;padding:10px;border-radius:8px;border:1px solid #999;background:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold">✖ CLEAR FILTER - Lahat ulit</button></div>
 <div class="grid3"><div><div class="t">TOTAL KITA</div><b class="green" id="vInc">₱0.00</b></div><div><div class="t">TOTAL GASTOS</div><b class="red" id="vExp">₱0.00</b></div><div><div class="t">NATIRA</div><b class="green" id="vTot">₱0.00</b></div></div>
-<div class="grid2"><div>HOURS CONSUME</div><div><b id="vHours">0.00 hrs</b></div></div>
-<div class="grid2"><div>BILANG</div><div><b id="vCount">0 transactions</b></div></div>
-<div class="grid2"><div>KITA PER HOUR</div><div><b id="vPer">₱0.00 / hr</b></div></div>
+<div class="grid2"><div>NAKITA SA FILTER</div><div><b id="vCount">0 transactions</b></div></div>
 <table><tr><th>DATE & TIME</th><th>AMOUNT</th><th>TRANSACTION</th></tr><tbody id="viewBody"><tr><td colspan="3">Wala pa</td></tr></tbody></table>
-<button class="view-btn" onclick="showPage(1)">⬅ BACK</button>
+<button class="view-btn" onclick="showPage(1)">⬅ BACK TO MAIN</button>
+<button class="maint-btn" onclick="showPage(3)">🏍 MOTORCYCLE MAINTENANCE ➜</button>
 </div></div>
 
-<!-- POPUP -->
-<div id="modal" class="modal"><div class="modal-box">
-<h3 id="popTitle">ADD KITA</h3>
-<div id="popCat" style="text-align:center"></div>
-<label>Amount ₱</label>
-<input id="popAmt" type="number" inputmode="decimal" placeholder="0.00">
-<div id="notesWrap" style="display:none"><label>Notes</label><input id="popNotes" type="text" placeholder="Lagay notes dito"></div>
-<div class="mrow"><button onclick="closePopup()">Cancel</button><button class="ok" onclick="confirmAdd()">OK</button></div>
+<!-- PAGE 3 - MOTORCYCLE MAINTENANCE -->
+<div id="page3" class="page"><div class="wrap">
+<h1>🏍 MOTORCYCLE MAINTENANCE</h1>
+<div style="text-align:center;font-size:14px">History ng paayos ng motor - Notes + Resibo picture<br>Hindi nabubura kailanman - Saved sa Google Sheets / Drive</div>
+<label>Anong pinaayos?</label><input id="mTitle" type="text" placeholder="Ex: Change oil, Gulong, Brake...">
+<label>Magkano?</label><input id="mAmt" type="number" inputmode="decimal" placeholder="0.00">
+<label>Notes</label><textarea id="mNotes" rows="3" placeholder="Ex: Saang shop, anong pinalitan..."></textarea>
+<label>Resibo / Picture</label><input id="mPic" type="file" accept="image/*">
+<button class="view-btn" onclick="addMaint()" style="background:#1a7a2e">+ ADD MAINTENANCE</button>
+<div id="maintList"></div>
+<button class="view-btn" onclick="showPage(1)">⬅ BACK TO MAIN</button>
+<button class="view-btn" onclick="showPage(2)">VIEW DATA ➜</button>
 </div></div>
+
+<!-- POPUP ADD -->
+<div id="modal" class="modal"><div class="modal-box"><h3 id="popTitle">ADD KITA</h3><div id="popCat" style="text-align:center"></div><label>Amount ₱</label><input id="popAmt" type="number" inputmode="decimal" placeholder="0.00"><div id="notesWrap" style="display:none"><label>Notes</label><input id="popNotes" type="text" placeholder="Lagay notes dito"></div><div class="mrow"><button onclick="closePopup()">Cancel</button><button class="ok" onclick="confirmAdd()">OK</button></div></div></div>
+
+<!-- 2. RESET POPUP - YES / NO LANG -->
+<div id="resetModal" class="modal"><div class="modal-box"><h3>Are you sure to reset?</h3><div style="text-align:center" class="small">Page 1 lang marereset.<br>Page 2 history HINDI mabubura.</div><div class="mrow"><button onclick="closeReset()">No</button><button class="danger" onclick="doReset()">Yes</button></div></div></div>
 
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjQ3t6ed4AUjhZE7XXQBATALO5G3cnVlwHv0D2QMMzQU8jJuO3S8778HZ4HVxEQP9jbw/exec";
-let items = JSON.parse(localStorage.getItem("kitaMonitoringFinal") || "[]");
+let currentItems = JSON.parse(localStorage.getItem("kitaCurrentFinal") || "[]");
+let historyItems = JSON.parse(localStorage.getItem("kitaHistoryFinal") || "[]");
+let maintItems = JSON.parse(localStorage.getItem("kitaMaintFinal") || "[]");
 let work = JSON.parse(localStorage.getItem("kitaWorkFinal") || "null");
 let currentType = "kita";
 function fmt(n){ return "₱" + Number(n||0).toLocaleString("en-PH",{minimumFractionDigits:2}); }
-function phNow(){
-  let d = new Date(new Date().toLocaleString("en-US",{timeZone:"Asia/Manila"}));
-  let m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
-  let h = d.getHours(), ap = h>=12?"PM":"AM", hh = h%12||12;
-  return `${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()} ${String(hh).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} ${ap} | ${m} ${d.getDate()}, ${d.getFullYear()}`;
-}
-function phDateTimeStr(d){
-  let m = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()];
-  let h = d.getHours(), ap = h>=12?"PM":"AM", hh = h%12||12;
-  return `${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()} ${String(hh).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} ${ap}`;
-}
-function saveAll(){ localStorage.setItem("kitaMonitoringFinal", JSON.stringify(items)); localStorage.setItem("kitaWorkFinal", JSON.stringify(work)); }
-function getWorkHours(){
-  if(!work || !work.start) return 0;
-  let end = work.end ? new Date(work.end) : new Date();
-  let total = (end - new Date(work.start))/3600000;
-  let brk = work.totalBreak || 0;
-  if(work.onBreak) brk += (new Date() - new Date(work.breakStart))/3600000;
-  return Math.max(0, total - brk);
-}
+function phDateTimeStr(d){ let m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][d.getMonth()]; let h=d.getHours(), ap=h>=12?"PM":"AM", hh=h%12||12; return `${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()} ${String(hh).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")} ${ap}`; }
+function saveAll(){ localStorage.setItem("kitaCurrentFinal", JSON.stringify(currentItems)); localStorage.setItem("kitaHistoryFinal", JSON.stringify(historyItems)); localStorage.setItem("kitaMaintFinal", JSON.stringify(maintItems)); localStorage.setItem("kitaWorkFinal", JSON.stringify(work)); }
+function getWorkHours(){ if(!work || !work.start) return 0; let end = work.end ? new Date(work.end) : new Date(); let total=(end-new Date(work.start))/3600000; let brk=work.totalBreak||0; if(work.onBreak) brk+=(new Date()-new Date(work.breakStart))/3600000; return Math.max(0,total-brk); }
+function onTarget(){ localStorage.setItem("kitaTarget", document.getElementById("target").value); calc(); }
 function calc(){
-  let tk = items.filter(x=>x.type==="kita").reduce((s,x)=>s+x.amount,0);
-  let tg = items.filter(x=>x.type==="gas").reduce((s,x)=>s+x.amount,0);
+  let tk = currentItems.filter(x=>x.type==="kita").reduce((s,x)=>s+x.amount,0);
+  let tg = currentItems.filter(x=>x.type==="gas").reduce((s,x)=>s+x.amount,0);
   let target = parseFloat(document.getElementById("target").value||1500);
   let pct = target>0 ? Math.min(100, Math.round(tk/target*100)) : 0;
   document.getElementById("tLabel").innerText = "Target: " + fmt(target) + " / day";
   document.getElementById("cLabel").innerText = "Current: " + fmt(tk);
-  document.getElementById("bar").style.width = pct + "%";
-  document.getElementById("bar").innerText = pct + "%";
+  document.getElementById("bar").style.width = pct + "%"; document.getElementById("bar").innerText = pct + "%";
   document.getElementById("targetMsg").innerText = pct>=100 ? "🎉 Target na-abot na!" : "Kulang pa ng " + fmt(target-tk);
-  document.getElementById("exp").innerText = fmt(tg);
-  document.getElementById("inc").innerText = fmt(tk);
-  document.getElementById("tot").innerText = fmt(tk-tg);
-  let hrs = getWorkHours();
-  let h = Math.floor(hrs), m = Math.floor((hrs-h)*60);
+  document.getElementById("exp").innerText = fmt(tg); document.getElementById("inc").innerText = fmt(tk); document.getElementById("tot").innerText = fmt(tk-tg);
+  let hrs = getWorkHours(); let h=Math.floor(hrs), m=Math.floor((hrs-h)*60);
   document.getElementById("hoursConsume").innerText = `${hrs.toFixed(2)} hrs (${h} hrs ${m} mins)`;
-  document.getElementById("vInc").innerText = fmt(tk);
-  document.getElementById("vExp").innerText = fmt(tg);
-  document.getElementById("vTot").innerText = fmt(tk-tg);
-  document.getElementById("vHours").innerText = hrs.toFixed(2) + " hrs";
-  document.getElementById("vCount").innerText = items.length + " transactions";
-  document.getElementById("vPer").innerText = fmt(hrs?tk/hrs:0) + " / hr";
-  let rows = items.map(x=>`<tr><td>${x.datetime}</td><td class="${x.type==="kita"?"green":"red"}"><b>${x.type==="kita"?"+":"-"}${fmt(x.amount)}</b></td><td>${x.cat}${x.notes?"<br><span class='small'>📝 "+x.notes+"</span>":""}</td><td><span class="del" onclick="delItem('${x.id}')">✕</span></td></tr>`).join("");
-  document.getElementById("listBody").innerHTML = items.length?rows:`<tr><td colspan="4">Wala pa - mag-ADD ka muna</td></tr>`;
-  let rows2 = items.map(x=>`<tr><td>${x.datetime}</td><td class="${x.type==="kita"?"green":"red"}"><b>${x.type==="kita"?"+":"-"}${fmt(x.amount)}</b></td><td>${x.cat}${x.notes?"<br><span class='small'>📝 "+x.notes+"</span>":""}</td></tr>`).join("");
-  document.getElementById("viewBody").innerHTML = items.length?rows2:`<tr><td colspan="3">Wala pa</td></tr>`;
-  // Status + Disable Kita pag offline
-  let st = document.getElementById("statusBox");
-  let kitaBtn = document.getElementById("kitaBtn");
+  document.getElementById("listBody").innerHTML = currentItems.length ? currentItems.map(x=>`<tr><td>${x.datetime}</td><td class="${x.type==="kita"?"green":"red"}"><b>${x.type==="kita"?"+":"-"}${fmt(x.amount)}</b></td><td>${x.cat}${x.notes?"<br><span class='small'>📝 "+x.notes+"</span>":""}</td><td><span class="del" onclick="delCurrent('${x.id}')">✕</span></td></tr>`).join("") : `<tr><td colspan="4">Wala pa - mag-ADD ka muna</td></tr>`;
+  // PAGE 2 - BY DATE LANG
+  let d = document.getElementById("fDate").value;
+  let f = historyItems.filter(x=> !d || x.dateISO===d);
+  let fk = f.filter(x=>x.type==="kita").reduce((s,x)=>s+x.amount,0);
+  let fg = f.filter(x=>x.type==="gas").reduce((s,x)=>s+x.amount,0);
+  document.getElementById("vInc").innerText = fmt(fk); document.getElementById("vExp").innerText = fmt(fg); document.getElementById("vTot").innerText = fmt(fk-fg);
+  document.getElementById("vCount").innerText = f.length + " transactions";
+  document.getElementById("viewBody").innerHTML = f.length ? f.map(x=>`<tr><td>${x.datetime}</td><td class="${x.type==="kita"?"green":"red"}"><b>${x.type==="kita"?"+":"-"}${fmt(x.amount)}</b></td><td>${x.cat}${x.notes?"<br><span class='small'>📝 "+x.notes+"</span>":""}</td></tr>`).join("") : `<tr><td colspan="3">Walang data sa araw na yan</td></tr>`;
+  // MAINT LIST
+  document.getElementById("maintList").innerHTML = maintItems.length ? maintItems.map(x=>`<div class="maint-card"><b>${x.title}</b> - <span class="${"green"}">${fmt(x.amount)}</span><br><span class="small">${x.datetime}</span><br>${x.notes?`<span>📝 ${x.notes}</span><br>`:""}${x.img?`<img src="${x.img}">`:""}</div>`).join("") : `<div style="text-align:center;margin-top:12px">Wala pang maintenance history</div>`;
+  // STATUS
+  let st=document.getElementById("statusBox"), kitaBtn=document.getElementById("kitaBtn");
   if(!work || !work.start){ st.className="status off"; st.innerHTML="⚫ OFFLINE<br><span class='small'>Hindi pa naka START WORKING</span>"; kitaBtn.disabled=true; }
   else if(work.end){ st.className="status off"; st.innerHTML="⚫ OFFLINE<br><span class='small'>Tapos na shift - Total: "+hrs.toFixed(2)+" hrs</span>"; kitaBtn.disabled=true; }
   else if(work.onBreak){ st.className="status break"; st.innerHTML="☕ ON BREAK<br><span class='small'>Naka-pause ang oras - hindi kasama sa working hours</span>"; kitaBtn.disabled=false; }
   else { st.className="status on"; st.innerHTML=`🟢 You're now Working<br><span class='small'>Consume: ${hrs.toFixed(2)} hrs - Keep safe and more income 💪</span>`; kitaBtn.disabled=false; }
-  if(work){
-    document.getElementById("start").value = work.startStr || "";
-    document.getElementById("end").value = work.endStr || "";
-  }
+  if(work){ document.getElementById("start").value = work.startStr||""; document.getElementById("end").value = work.endStr||""; }
   document.getElementById("breakBtn").classList.toggle("active", work && work.onBreak);
   document.getElementById("breakBtn").innerText = (work && work.onBreak) ? "▶ RESUME WORK" : "☕ BREAK";
 }
-function startWork(){
-  let now = new Date();
-  work = {start: now.toISOString(), startStr: phDateTimeStr(now), end:null, endStr:"", onBreak:false, breakStart:null, totalBreak:0};
-  saveAll(); calc();
-}
-function endWork(){
-  if(!work || !work.start) return alert("Mag START ka muna");
-  if(work.end) return alert("Naka END ka na");
-  if(work.onBreak){ work.totalBreak += (new Date()-new Date(work.breakStart))/3600000; work.onBreak=false; }
-  let now = new Date();
-  work.end = now.toISOString(); work.endStr = phDateTimeStr(now);
-  saveAll(); calc();
-}
-function resetAll(){
-  if(!confirm("Buburahin lahat ng laman ng data? Sigurado ka?")) return;
-  items=[]; work=null; document.getElementById("start").value=""; document.getElementById("end").value=""; saveAll(); calc();
-}
-function toggleBreak(){
-  if(!work || !work.start || work.end) return alert("Mag START ka muna bago mag BREAK");
-  if(!work.onBreak){ work.onBreak=true; work.breakStart=new Date().toISOString(); }
-  else { work.totalBreak += (new Date()-new Date(work.breakStart))/3600000; work.onBreak=false; work.breakStart=null; }
-  saveAll(); calc();
-}
-function openPopup(type){
-  currentType = type;
-  let cat = type==="kita" ? document.getElementById("kitaCat").value : document.getElementById("gasCat").value;
-  document.getElementById("popTitle").innerText = type==="kita" ? "ADD KITA" : "ADD GASTOS";
-  document.getElementById("popCat").innerText = cat;
-  let needNotes = (type==="kita" && cat==="Other Income") || ((type==="gas") && cat==="Others");
-  document.getElementById("notesWrap").style.display = needNotes ? "block" : "none";
-  document.getElementById("popAmt").value = "";
-  document.getElementById("popNotes").value = "";
-  document.getElementById("modal").classList.add("open");
-  setTimeout(()=>document.getElementById("popAmt").focus(),100);
-}
+function startWork(){ let now=new Date(); work={start:now.toISOString(), startStr:phDateTimeStr(now), end:null, endStr:"", onBreak:false, breakStart:null, totalBreak:0}; saveAll(); calc(); }
+function endWork(){ if(!work||!work.start) return alert("Mag START ka muna"); if(work.end) return alert("Naka END ka na"); if(work.onBreak){ work.totalBreak+=(new Date()-new Date(work.breakStart))/3600000; work.onBreak=false; } let now=new Date(); work.end=now.toISOString(); work.endStr=phDateTimeStr(now); saveAll(); calc(); }
+function openReset(){ document.getElementById("resetModal").classList.add("open"); }
+function closeReset(){ document.getElementById("resetModal").classList.remove("open"); }
+function doReset(){ closeReset(); currentItems=[]; work=null; document.getElementById("start").value=""; document.getElementById("end").value=""; saveAll(); calc(); alert("Reset done - Page 1 lang ang na-reset. Page 2 safe pa rin."); }
+function toggleBreak(){ if(!work||!work.start||work.end) return alert("Mag START ka muna bago mag BREAK"); if(!work.onBreak){ work.onBreak=true; work.breakStart=new Date().toISOString(); } else { work.totalBreak+=(new Date()-new Date(work.breakStart))/3600000; work.onBreak=false; work.breakStart=null; } saveAll(); calc(); }
+function openPopup(type){ currentType=type; let cat=type==="kita"?document.getElementById("kitaCat").value:document.getElementById("gasCat").value; document.getElementById("popTitle").innerText=type==="kita"?"ADD KITA":"ADD GASTOS"; document.getElementById("popCat").innerText=cat; let needNotes=(type==="kita"&&cat==="Other Income")||(type==="gas"&&cat==="Others"); document.getElementById("notesWrap").style.display=needNotes?"block":"none"; document.getElementById("popAmt").value=""; document.getElementById("popNotes").value=""; document.getElementById("modal").classList.add("open"); setTimeout(()=>document.getElementById("popAmt").focus(),100); }
 function closePopup(){ document.getElementById("modal").classList.remove("open"); }
-function confirmAdd(){
-  let amt = parseFloat(document.getElementById("popAmt").value);
-  if(!amt) return alert("Lagay mo amount");
-  let cat = currentType==="kita" ? document.getElementById("kitaCat").value : document.getElementById("gasCat").value;
-  let notes = document.getElementById("popNotes").value || "";
-  let now = new Date();
-  let item = {id:Date.now().toString(), datetime: phDateTimeStr(now), cat:cat, type:currentType, amount:amt, notes:notes};
-  items.unshift(item); saveAll(); calc(); closePopup();
-  fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"add",...item})});
+function confirmAdd(){ let amt=parseFloat(document.getElementById("popAmt").value); if(!amt) return alert("Lagay mo amount"); let cat=currentType==="kita"?document.getElementById("kitaCat").value:document.getElementById("gasCat").value; let notes=document.getElementById("popNotes").value||""; let now=new Date(); let item={id:Date.now().toString(), dateISO: now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"), datetime:phDateTimeStr(now), cat:cat, type:currentType, amount:amt, notes:notes}; currentItems.unshift(item); historyItems.unshift(item); saveAll(); calc(); closePopup(); fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"add",...item})}); }
+function delCurrent(id){ currentItems=currentItems.filter(x=>x.id!==id); historyItems=historyItems.filter(x=>x.id!==id); saveAll(); calc(); }
+function clearFilter(){ document.getElementById("fDate").value=""; calc(); }
+// 4. HINDI BABALIK SA PAGE 1 PAG REFRESH - TANDAAN KUNG SAAN KA
+function showPage(n){ document.getElementById("page1").classList.toggle("active",n===1); document.getElementById("page2").classList.toggle("active",n===2); document.getElementById("page3").classList.toggle("active",n===3); localStorage.setItem("kitaLastPage", n); if(n===2||n===3) calc(); }
+// MOTORCYCLE MAINTENANCE - SAVED, HINDI NABUBURA
+function addMaint(){
+  let t=document.getElementById("mTitle").value.trim(); let a=parseFloat(document.getElementById("mAmt").value||0); let n=document.getElementById("mNotes").value||"";
+  if(!t) return alert("Lagay mo anong pinaayos");
+  let file=document.getElementById("mPic").files[0];
+  let done=(img)=>{ let now=new Date(); let item={id:Date.now().toString(), dateISO: now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0"), datetime:phDateTimeStr(now), title:t, amount:a, notes:n, img:img||""}; maintItems.unshift(item); saveAll(); calc(); document.getElementById("mTitle").value=""; document.getElementById("mAmt").value=""; document.getElementById("mNotes").value=""; document.getElementById("mPic").value=""; alert("Saved - hindi mabubura"); fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"maint",...item})}); };
+  if(file){ let r=new FileReader(); r.onload=()=>done(r.result); r.readAsDataURL(file); } else done("");
 }
-function delItem(id){ if(!confirm("Burahin ito?")) return; items=items.filter(x=>x.id!==id); saveAll(); calc(); }
-function showPage(n){ document.getElementById("page1").classList.toggle("active",n===1); document.getElementById("page2").classList.toggle("active",n===2); if(n===2) calc(); }
-document.getElementById("target").addEventListener("input", ()=>{ localStorage.setItem("kitaTarget", document.getElementById("target").value); calc(); });
-let savedT = localStorage.getItem("kitaTarget"); if(savedT) document.getElementById("target").value = savedT;
-setInterval(()=>{ if(work && work.start && !work.end) calc(); }, 30000);
-calc();
+// LOAD FROM GOOGLE SHEETS PAG BUKAS - PARA KAHIT MAGPALIT NG PHONE, ASAWA MO MAKAKITA
+async function loadFromSheets(){
+  try{ let r=await fetch(SCRIPT_URL+"?action=getAll"); let j=await r.json();
+    if(j && j.items && j.items.length && historyItems.length===0){ historyItems=j.items; saveAll(); calc(); }
+    if(j && j.maint && j.maint.length && maintItems.length===0){ maintItems=j.maint; saveAll(); calc(); }
+  }catch(e){}
+}
+let savedT=localStorage.getItem("kitaTarget"); if(savedT) document.getElementById("target").value=savedT;
+let lastPage=parseInt(localStorage.getItem("kitaLastPage")||"1"); showPage(lastPage);
+setInterval(()=>{ if(work && work.start && !work.end) calc(); },30000);
+calc(); loadFromSheets();
 </script>
 </body>
 </html>
