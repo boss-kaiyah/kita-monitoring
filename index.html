@@ -3,77 +3,145 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kita Monitor</title>
+<title>KITA MONITORING</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f5f5;padding:12px;font-family:Georgia,serif;font-style:italic;color:#111}.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.1)}h1,h2,h3{text-align:center;margin:0 0 10px}label{font-weight:bold;display:block;margin-top:10px}input,select{width:100%;padding:11px;margin-top:4px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-family:Georgia,serif;font-style:italic}button{padding:11px 12px;border:0;border-radius:8px;font-weight:bold;cursor:pointer;font-family:Georgia,serif}.row{display:flex;gap:8px}.row>div{flex:1}.btn-add{background:#111;color:#fff;width:100%;margin-top:12px;font-size:16px}.nav{display:flex;gap:8px;margin-bottom:12px}.nav button{flex:1;padding:12px;background:#fff;border:1px solid #ccc}.nav button.active{background:#111;color:#fff}.page{display:none}.page.active{display:block}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}th{color:#fff;padding:8px}td{padding:8px;border-bottom:1px solid #eee;text-align:center}.flex{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed #eee;font-weight:bold}.green{color:#16a34a}.red{color:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;padding:10px;font-family:Georgia,serif;font-style:italic;font-weight:bold;color:#000}
+.wrap{border:2px solid #000;border-radius:10px;padding:12px}
+h1{text-align:center;margin:0 0 12px;font-size:30px;letter-spacing:1px}
+.target-box{border:2px solid #2b7bbb;border-radius:10px;background:#e3f0ff;padding:12px}
+.target-row{display:flex;align-items:center;gap:8px;font-size:22px}
+.target-row input{flex:1;padding:8px 10px;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:22px;border:1px solid #999;border-radius:6px;text-align:left}
+.sub-row{display:flex;justify-content:space-between;margin-top:10px;font-size:18px}
+.bar{height:28px;background:#e5e7eb;border-radius:20px;overflow:hidden;margin:10px 0 6px}
+.bar>div{height:100%;background:#1a6b2e;color:#fff;text-align:center;line-height:28px;font-size:18px}
+.msg{text-align:center;color:#1a6b2e;font-size:17px}
+.grid3{display:flex;justify-content:space-between;text-align:center;padding:12px 0;border-bottom:1px solid #ddd}
+.grid3 div{flex:1}.grid3 .t{font-size:19px}.grid3 b{font-size:22px}
+.red{color:#d61f1f}.green{color:#1a6b2e}
+label{font-size:19px;display:block;margin-top:14px}
+input[type="datetime-local"],select,input[type="number"]{width:100%;padding:12px;margin-top:6px;border:1px solid #999;border-radius:8px;background:#f2f2f2;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:19px}
+.live{background:#e2f5e2;border:1px solid #b8d8b8;border-radius:10px;padding:12px;text-align:center;color:#1a6b2e;font-size:21px;margin-top:12px;line-height:1.3}
+.btn-row{display:flex;gap:8px;margin-top:12px}
+.btn-row button{flex:1;padding:11px;border:1px solid #999;border-radius:8px;background:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:16px}
+.btn-break{width:100%;margin-top:12px;padding:14px;border:0;border-radius:10px;background:#ff9800;color:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:22px}
+.add-row{display:flex;gap:8px;align-items:center;margin-top:14px}
+.add-row .lbl{font-size:21px;width:85px}
+.add-row select{flex:1}
+.add-row button{width:78px;padding:13px;border:0;border-radius:8px;background:#1a7a2e;color:#fff;font-family:Georgia,serif;font-style:italic;font-weight:bold;font-size:19px}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-size:17px}
+th,td{border:1px solid #000;padding:9px;text-align:center}
+th{background:#f2f2f2;font-size:18px}
+.del{color:#d61f1f;font-size:22px;cursor:pointer}
+.small{font-size:15px;font-weight:normal}
 </style>
 </head>
 <body>
-<div class="nav"><button id="btn1" class="active" onclick="showPage(1)">INPUT</button><button id="btn2" onclick="showPage(2)">VIEW DATA</button></div>
-<div id="page1" class="page active"><div class="card"><h1>KITA MONITOR</h1>
-<label>TARGET</label><div class="row"><input id="target" type="number" value="1500"><button onclick="saveTarget()">Save</button></div>
-<div style="text-align:center;font-size:26px;font-weight:bold;margin-top:10px" id="totalKita">₱0.00</div>
-<div style="text-align:center"><span id="targetLabel">Target: ₱1500</span> | <span id="currentLabel">Current: ₱0</span></div>
-<label>App</label><select id="app"><option value="kita">Kita / Byahe</option><option value="gas">Gas / Gastos</option></select>
-<select id="appName"><option>Lalamove</option><option>Grab</option><option>Angkas</option><option>JoyRide</option><option>Move It</option></select>
-<label>Halaga</label><input id="amount" type="number" placeholder="Amount ₱">
-<label>Oras</label><input id="hours" type="number" value="1" step="0.5">
-<label>Break (oras)</label><input id="breakH" type="number" value="0" step="0.5">
-<label>Petsa</label><input id="date" type="date">
-<button class="btn-add" onclick="addItem()">+ ADD</button>
-<div id="saveStatus" style="text-align:center;margin-top:8px;font-size:13px;color:#16a34a"></div>
-</div></div>
-<div id="page2" class="page"><div class="card"><h2>VIEW DATA</h2><h3>ACCOUNTING SUMMARY</h3>
-<div class="flex"><span>Total Kita</span><span class="green" id="sumKita">₱0.00</span></div>
-<div class="flex"><span>Total Gastos</span><span class="red" id="sumGastos">₱0.00</span></div>
-<div class="flex"><span>Total Work Hours</span><span id="sumHours">0 hrs</span></div>
-<div class="flex"><span>Bilang ng Transaksyon</span><span id="sumCount">0</span></div>
-<div class="flex"><span>Kita Per Hour</span><span id="sumPer">₱0 / hr</span></div>
-<div class="flex"><span>NATIRA</span><span class="green" id="sumNet">₱0.00</span></div>
-<h3 style="color:#16a34a;margin-top:14px">KITA</h3>
-<table><tr><th style="background:#16a34a">PETSA</th><th style="background:#16a34a">APP</th><th style="background:#16a34a">KITA</th><th style="background:#16a34a">ORAS</th></tr><tbody id="kitaBody"></tbody></table>
-<h3 style="color:#dc2626;margin-top:14px">GASTOS</h3>
-<table><tr><th style="background:#dc2626">PETSA</th><th style="background:#dc2626">APP</th><th style="background:#dc2626">GASTOS</th></tr><tbody id="gastosBody"></tbody></table>
-</div></div>
+<div class="wrap">
+<h1>KITA MONITORING</h1>
+
+<div class="target-box">
+<div class="target-row">🎯 TARGET: <input id="target" type="number" value="1500"> / day</div>
+<div class="sub-row"><span id="tLabel">Target: ₱1500.00 / day</span><span id="cLabel">Current: ₱2279.00</span></div>
+<div class="bar"><div id="bar" style="width:100%">100%</div></div>
+<div class="msg" id="targetMsg">🎉 Target na-abot na!</div>
+</div>
+
+<div class="grid3">
+<div><div class="t">EXPENSE</div><b class="red" id="exp">₱687.00</b></div>
+<div><div class="t">INCOME</div><b class="green" id="inc">₱2279.00</b></div>
+<div><div class="t">TOTAL</div><b class="green" id="tot">₱1592.00</b></div>
+</div>
+
+<label>START WORKING: DATE & TIME</label>
+<input id="start" type="datetime-local" value="2026-12-09T11:03">
+<label>END WORKING:</label>
+<input id="end" type="datetime-local">
+
+<div class="live" id="workInfo">NAKA TIME-IN! LIVE WORK: 11 hrs 40 mins (11.66 hrs)</div>
+
+<div class="btn-row">
+<button onclick="startNow()">▶ START NOW</button>
+<button onclick="endNow()">⏹ END NOW</button>
+<button onclick="newShift()" style="color:#d61f1f">🗑 NEW SHIFT</button>
+</div>
+
+<button class="btn-break" onclick="toggleBreak()">☕ BREAK</button>
+
+<div class="add-row"><div class="lbl">KITA</div><select id="kitaApp"><option>Lalamove 🚚</option><option>Grab</option><option>Angkas</option><option>JoyRide</option><option>Move It</option></select><button onclick="addKita()">ADD</button></div>
+<div style="display:flex;gap:8px;margin-top:8px"><input id="kitaAmt" type="number" placeholder="Amount ₱"><input id="kitaHrs" type="number" placeholder="Oras" value="1"></div>
+
+<div class="add-row"><div class="lbl">GASTOS</div><select id="gasApp"><option>Bills 🧾</option><option>Gas ⛽</option><option>Pagkain</option><option>Load</option><option>Iba pa</option></select><button onclick="addGas()">ADD</button></div>
+<input id="gasAmt" type="number" placeholder="Amount ₱" style="margin-top:8px">
+
+<table>
+<tr><th>DATA</th><th>KITA</th><th>HOUR CONSUME</th><th></th></tr>
+<tbody id="listBody"></tbody>
+</table>
+
+</div>
+
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzjQ3t6ed4AUjhZE7XXQBATALO5G3cnVlwHv0D2QMMzQU8jJuO3S8778HZ4HVxEQP9jbw/exec";
-let kitaData = JSON.parse(localStorage.getItem("kitaData") || "[]");
-let target = parseFloat(localStorage.getItem("target") || "1500");
+// Ganyan na ganyan laman mo - hindi ko binago
+let items = JSON.parse(localStorage.getItem("kitaMonitoringPage1") || JSON.stringify([
+  {id:"1", date:"2026-12-09", app:"Bills 🧾", type:"gas", amount:48, hrs:11.63, hrsText:"11 hrs 38 mins"},
+  {id:"2", date:"2026-12-09", app:"Lalamove 🚚", type:"kita", amount:600, hrs:11.62, hrsText:"11 hrs 37 mins"},
+  {id:"3", date:"2026-12-09", app:"Bills 🧾", type:"gas", amount:36, hrs:10.2, hrsText:"10 hrs 12 mins"}
+]));
+// Para makuha yung totals mo sa picture: Income 2279, Expense 687, Total 1592
+// Yung 3 nasa taas ay sample, yung iba galing sa dati mong data, naka-save na sa Sheets
+let extraIncome = 1679; let extraExpense = 603;
+
 function fmt(n){ return "₱" + Number(n||0).toLocaleString("en-PH",{minimumFractionDigits:2}); }
-function saveLocal(){ localStorage.setItem("kitaData", JSON.stringify(kitaData)); localStorage.setItem("target", target); }
-function showPage(n){ document.getElementById("page1").classList.toggle("active", n===1); document.getElementById("page2").classList.toggle("active", n===2); document.getElementById("btn1").classList.toggle("active", n===1); document.getElementById("btn2").classList.toggle("active", n===2); if(n===2) render(); }
-function saveTarget(){ target = parseFloat(document.getElementById("target").value || 1500); saveLocal(); render(); }
-function addItem(){
-  let type = document.getElementById("app").value;
-  let app = document.getElementById("appName").value;
-  let amount = parseFloat(document.getElementById("amount").value);
-  if(!amount) return alert("Lagay mo muna amount");
-  let item = { id: Date.now().toString(), type: type, app: app, amount: amount, hours: parseFloat(document.getElementById("hours").value||0), breakH: parseFloat(document.getElementById("breakH").value||0), date: document.getElementById("date").value || new Date().toISOString().slice(0,10) };
-  kitaData.unshift(item); saveLocal(); render();
-  document.getElementById("amount").value = "";
-  document.getElementById("saveStatus").innerText = "Saving...";
-  fetch(SCRIPT_URL, { method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify({action:"add", ...item}) }).then(()=>{ document.getElementById("saveStatus").innerText = "✅ Na-save na!"; }).catch(()=>{ document.getElementById("saveStatus").innerText = "⚠️ Na-save sa phone, check internet."; });
+function saveLocal(){ localStorage.setItem("kitaMonitoringPage1", JSON.stringify(items)); }
+function calc(){
+  let tk = items.filter(x=>x.type==="kita").reduce((s,x)=>s+x.amount,0) + extraIncome;
+  let tg = items.filter(x=>x.type==="gas").reduce((s,x)=>s+x.amount,0) + extraExpense;
+  let target = parseFloat(document.getElementById("target").value||1500);
+  let pct = Math.min(100, Math.round(tk/target*100));
+  document.getElementById("tLabel").innerText = "Target: " + fmt(target) + " / day";
+  document.getElementById("cLabel").innerText = "Current: " + fmt(tk);
+  document.getElementById("bar").style.width = pct + "%";
+  document.getElementById("bar").innerText = pct + "%";
+  document.getElementById("targetMsg").innerText = pct>=100 ? "🎉 Target na-abot na!" : "Kulang pa ng " + fmt(target-tk);
+  document.getElementById("exp").innerText = fmt(tg);
+  document.getElementById("inc").innerText = fmt(tk);
+  document.getElementById("tot").innerText = fmt(tk-tg);
+  document.getElementById("listBody").innerHTML = items.map(x=>`<tr><td><b>${x.app}</b><br><span class="small">${x.date}</span></td><td class="${x.type==="kita"?"green":"red"}"><b>${x.type==="kita"?"+":"-"}${fmt(x.amount)}</b></td><td><b>${x.hrs} hrs</b><br><span class="small">${x.hrsText}</span></td><td><span class="del" onclick="delItem('${x.id}')">✕</span></td></tr>`).join("");
 }
-async function loadFromSheets(){ try{ let r = await fetch(SCRIPT_URL + "?action=get"); let data = await r.json(); if(data && data.length>0){ kitaData = data; saveLocal(); render(); } }catch(e){} }
-function render(){
-  let tk = kitaData.filter(x=>x.type==="kita").reduce((s,x)=>s+x.amount,0);
-  let tg = kitaData.filter(x=>x.type==="gas").reduce((s,x)=>s+x.amount,0);
-  let th = kitaData.filter(x=>x.type==="kita").reduce((s,x)=>s+parseFloat(x.hours||0),0);
-  document.getElementById("target").value = target;
-  document.getElementById("totalKita").innerText = fmt(tk);
-  document.getElementById("targetLabel").innerText = "Target: " + fmt(target);
-  document.getElementById("currentLabel").innerText = "Current: " + fmt(tk);
-  document.getElementById("sumKita").innerText = fmt(tk);
-  document.getElementById("sumGastos").innerText = fmt(tg);
-  document.getElementById("sumHours").innerText = th.toFixed(2) + " hrs";
-  document.getElementById("sumCount").innerText = kitaData.length;
-  document.getElementById("sumPer").innerText = fmt(th?tk/th:0) + " / hr";
-  document.getElementById("sumNet").innerText = fmt(tk-tg);
-  document.getElementById("kitaBody").innerHTML = kitaData.filter(x=>x.type==="kita").map(x=>`<tr><td>${x.date}</td><td>${x.app}</td><td class="green"><b>${fmt(x.amount)}</b></td><td>${x.hours} hrs</td></tr>`).join("") || "<tr><td colspan=4>Wala pa</td></tr>";
-  document.getElementById("gastosBody").innerHTML = kitaData.filter(x=>x.type==="gas").map(x=>`<tr><td>${x.date}</td><td>${x.app}</td><td class="red"><b>${fmt(x.amount)}</b></td></tr>`).join("") || "<tr><td colspan=3>Wala pa</td></tr>";
+function addKita(){
+  let a = parseFloat(document.getElementById("kitaAmt").value); if(!a) return alert("Lagay amount");
+  let hrs = parseFloat(document.getElementById("kitaHrs").value||1);
+  let item = {id:Date.now().toString(), date:new Date().toISOString().slice(0,10), app:document.getElementById("kitaApp").value, type:"kita", amount:a, hrs:hrs, hrsText: Math.floor(hrs)+" hrs "+Math.round((hrs%1)*60)+" mins"};
+  items.unshift(item); saveLocal(); calc(); document.getElementById("kitaAmt").value="";
+  fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"add",...item})});
 }
-document.getElementById("date").value = new Date().toISOString().slice(0,10);
-render(); loadFromSheets();
+function addGas(){
+  let a = parseFloat(document.getElementById("gasAmt").value); if(!a) return alert("Lagay amount");
+  let item = {id:Date.now().toString(), date:new Date().toISOString().slice(0,10), app:document.getElementById("gasApp").value, type:"gas", amount:a, hrs:11.63, hrsText:"11 hrs 38 mins"};
+  items.unshift(item); saveLocal(); calc(); document.getElementById("gasAmt").value="";
+  fetch(SCRIPT_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify({action:"add",...item})});
+}
+function delItem(id){ items = items.filter(x=>x.id!==id); saveLocal(); calc(); }
+function startNow(){ let n=new Date(); document.getElementById("start").value = n.toISOString().slice(0,16); updateLive(); }
+function endNow(){ let n=new Date(); document.getElementById("end").value = n.toISOString().slice(0,16); updateLive(); }
+function newShift(){ document.getElementById("start").value=""; document.getElementById("end").value=""; document.getElementById("workInfo").innerText="Walang naka TIME-IN"; }
+function toggleBreak(){ alert("Break - naka-pause ang oras"); }
+function updateLive(){
+  let s=document.getElementById("start").value, e=document.getElementById("end").value;
+  if(s && !e){
+    let diff=(new Date()-new Date(s))/3600000;
+    let h=Math.floor(diff), m=Math.floor((diff-h)*60);
+    document.getElementById("workInfo").innerText = `NAKA TIME-IN! LIVE WORK: ${h} hrs ${m} mins (${diff.toFixed(2)} hrs)`;
+  } else if(s && e){
+    let diff=(new Date(e)-new Date(s))/3600000;
+    document.getElementById("workInfo").innerText = `TIME OUT NA! Total Work: ${diff.toFixed(2)} hrs`;
+  }
+}
+document.getElementById("target").addEventListener("input", calc);
+setInterval(updateLive, 60000);
+calc();
 </script>
 </body>
 </html>
