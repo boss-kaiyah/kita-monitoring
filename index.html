@@ -3,76 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Money Tracker</title>
+<title>Kita Monitoring</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Georgia,serif;color:#111;padding-bottom:80px}
-header{background:#fff;border-bottom:1px solid #ddd;padding:14px;position:sticky;top:0;z-index:10}
-.topBar{display:flex;justify-content:space-between;align-items:center}
-.topBar h1{margin:0;font-size:23px;font-style:italic;font-weight:900}
+*{box-sizing:border-box}body{margin:0;background:#fff;font-family:Georgia,serif;color:#111;padding-bottom:90px}
+header{background:#fff;border-bottom:1px solid #ddd;padding:14px;position:sticky;top:0;z-index:10;text-align:center}
+header h1{margin:0;font-size:24px;font-style:italic;font-weight:900}
 .summary{display:flex;gap:8px;margin-top:12px}
-.monthBox{border:1px solid #ddd;border-radius:10px;padding:8px 10px;text-align:center;min-width:78px;background:#fff}
-.monthBox b{display:block;font-size:12px}.monthBox span{font-size:19px;font-weight:900;font-style:italic}
-.sumBox{flex:1;text-align:center;border:1px solid #ddd;border-radius:10px;padding:8px 4px}
-.sumBox small{font-size:13px;font-style:italic;color:#666}.sumBox b{display:block;font-size:22px;font-style:italic;font-weight:900}
+.sumBox{flex:1;text-align:center;border:1px solid #ddd;border-radius:10px;padding:10px 4px}
+.sumBox small{font-size:13px;font-style:italic;color:#666}.sumBox b{display:block;font-size:24px;font-style:italic;font-weight:900}
 .dayHead{display:flex;justify-content:space-between;padding:14px;border-bottom:1px solid #ddd;font-style:italic;font-weight:900;font-size:14px}
 .item{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid #eee}
 .icon{width:44px;height:44px;border:1px solid #ddd;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;background:#fff}
 .itemName{flex:1;font-size:18px;font-style:italic;font-weight:900}.itemSub{font-size:12px;color:#888;font-style:italic}
 .itemAmt{font-size:18px;font-style:italic;font-weight:900}
 .empty{text-align:center;color:#999;padding:40px 0;font-style:italic}
-.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:space-around;align-items:center;padding:8px 0 10px;z-index:10}
-.bottom button{background:none;border:0;font-family:Georgia,serif;font-style:italic;font-weight:900;color:#888;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
-.bottom button.active{color:#111}
-.plus{width:54px;height:54px;background:#fff;border:2px solid #111;border-radius:50%;font-size:30px;display:flex;align-items:center;justify-content:center;margin-top:-26px;color:#111}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ddd;display:flex;justify-content:center;align-items:center;padding:10px 0 14px;z-index:10}
+.plus{width:58px;height:58px;background:#fff;border:2px solid #111;border-radius:50%;font-size:32px;display:flex;align-items:center;justify-content:center;color:#111}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;align-items:flex-end;justify-content:center;z-index:99}.modal.open{display:flex}.modal-box{background:#fff;border:1px solid #ddd;border-radius:16px 16px 0 0;padding:20px;width:100%;max-width:520px}.modal-box h2{margin:0;font-style:italic}.modal-box input,.modal-box select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-family:Georgia,serif;font-size:16px;font-style:italic;margin-top:10px;background:#fff}.typeRow{display:flex;gap:8px;margin-top:12px}.typeRow button{flex:1;padding:12px;border-radius:10px;border:1px solid #ccc;background:#fff;font-family:Georgia,serif;font-style:italic;font-weight:900}.typeRow button.active{border:2px solid #111;background:#f5f5f5}.saveBtn{width:100%;background:#111;color:#fff;padding:14px;border:0;border-radius:10px;font-family:Georgia,serif;font-style:italic;font-weight:900;font-size:17px;margin-top:12px}
-.hidden{display:none}
-.box{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px}
-.row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee;font-style:italic}
-.barRow{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-style:italic}.barLabel{width:62px;font-size:13px;text-align:right}.barTrack{flex:1;border:1px solid #ddd;border-radius:99px;height:20px;overflow:hidden;display:flex;background:#fff}.barInc{background:#222}.barExp{background:#bbb}.barVal{width:58px;font-size:13px;font-weight:900}
-.catRow{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee;font-style:italic}
 </style>
 </head>
 <body>
 <header>
-<div class="topBar"><span style="font-size:24px">☰</span><h1>Money Tracker</h1><span style="font-size:20px">📅</span></div>
+<h1>Kita Monitoring</h1>
 <div class="summary">
-<div class="monthBox"><b>2026</b><span>Dec ⌄</span></div>
 <div class="sumBox"><small>Expenses</small><b id="monthExp">0</b></div>
 <div class="sumBox"><small>Income</small><b id="monthInc">0</b></div>
 <div class="sumBox"><small>Balance</small><b id="monthBal">0</b></div>
 </div>
 </header>
 
-<div id="pageHome">
 <div class="dayHead"><span id="todayLabel">Dec 15 Tuesday</span><span id="todaySummary">Expenses: 0 Income: 0</span></div>
 <div id="list"></div>
 <div class="empty" id="empty" style="display:none">Wala pa ngayong araw.<br>Pindutin mo yung + sa baba.</div>
-</div>
 
-<div id="pageCharts" class="hidden">
-<div class="box"><h3 style="font-style:italic;margin:0">Charts - Buwan na to</h3><p style="font-style:italic;color:#888;font-size:13px">Income vs Expenses per araw</p><div id="dailyBars"></div></div>
-<div class="box"><h3 style="font-style:italic;margin:0 0 8px">By Category</h3><div id="catBars"></div></div>
-<div class="box" style="font-style:italic"><b>Buod:</b><br><span id="chartSummary"></span></div>
-</div>
-
-<div id="pageReports" class="hidden">
-<div class="box"><h3 style="font-style:italic;margin:0">Reports - Buwan na to</h3><div class="row"><span>Total Income</span><b id="repInc">₱0</b></div><div class="row"><span>Total Expenses</span><b id="repExp">₱0</b></div><div class="row"><span>Balance</span><b id="repBal">₱0</b></div><div class="row"><span>Kumikita ka ba?</span><b id="repMsg">-</b></div></div>
-<div class="box"><h3 style="font-style:italic;margin:0 0 8px">By Category</h3><div id="repCat"></div></div>
-<div class="box"><h3 style="font-style:italic;margin:0 0 8px">Lahat ng Transactions</h3><div id="repAll"></div></div>
-</div>
-
-<div class="bottom">
-<button id="btnHome" class="active" onclick="showTab('home')">▤<span>Home</span></button>
-<button id="btnCharts" onclick="showTab('charts')">◔<span>Charts</span></button>
-<button onclick="openAdd()"><span class="plus">+</span></button>
-<button id="btnReports" onclick="showTab('reports')">▤<span>Reports</span></button>
-<button>◯<span>Profile</span></button>
-</div>
+<div class="bottom"><button onclick="openAdd()" style="background:none;border:0"><span class="plus">+</span></button></div>
 
 <div id="addModal" class="modal"><div class="modal-box">
 <h2>Add Transaction</h2>
 <div class="typeRow"><button id="btnIncome" class="active" onclick="setType('Income')">Income +</button><button id="btnExpense" onclick="setType('Expenses')">Expenses -</button></div>
-<select id="catSelect"><option>Lalamove Delivery</option><option>MC Taxi</option><option>Social</option><option>Pagkain</option><option>Bills</option><option>Purchase online</option><option>Other Income</option><option>Others</option></select>
+<select id="catSelect"></select>
 <input type="number" id="amount" placeholder="Amount - magkano?">
 <input type="text" id="notes" placeholder="Notes (optional)">
 <button class="saveBtn" onclick="saveAdd()">Save</button>
@@ -82,13 +51,28 @@ header{background:#fff;border-bottom:1px solid #ddd;padding:14px;position:sticky
 <script>
 let items=JSON.parse(localStorage.getItem('money_tracker')||'[]');
 let curType='Income';
+let incomeCats=['Delivery','Salary','Sideline','Bunos','Others'];
+let expenseCats=['Gasolina','Pagkain','Commission','Bills','Load','Others'];
+function updateDropdown(){
+let sel=document.getElementById('catSelect');
+let cats=curType==='Income'?incomeCats:expenseCats;
+sel.innerHTML=cats.map(c=>`<option>${c}</option>`).join('');
+}
 function iconFor(cat){
-if(cat.includes('Social')) return '👥';
-if(cat.includes('Lalamove')||cat.includes('Delivery')) return '🏍️';
-if(cat.includes('Taxi')) return '🏍️';
-if(cat.includes('Pagkain')) return '🍔';
-if(cat.includes('Bills')) return '🧾';
-if(cat.includes('Purchase')) return '🛍️';
+if(cat==='Delivery') return '🏍️';
+if(cat==='Salary') return '💼';
+if(cat==='Sideline') return '💰';
+if(cat==='Bunos') return '🎁';
+if(cat==='Gasolina') return '⛽';
+if(cat==='Pagkain') return '🍔';
+if(cat==='Commission') return '💸';
+if(cat==='Bills') return '🧾';
+if(cat==='Load') return '📱';
+if(cat==='Lalamove Delivery') return '🏍️';
+if(cat==='MC Taxi') return '🏍️';
+if(cat==='Social') return '👥';
+if(cat==='Purchase online') return '🛍️';
+if(cat==='Other Income') return '💰';
 return '💰';
 }
 function fmt(d){return d.toLocaleString('en-PH',{timeZone:'Asia/Manila',month:'short',day:'numeric'})}
@@ -111,47 +95,14 @@ document.getElementById('todayLabel').textContent=todayLabel();
 document.getElementById('todaySummary').textContent='Expenses: '+tExp.toLocaleString()+' Income: '+tInc.toLocaleString();
 let h='';
 [...todayItems].reverse().forEach(x=>{
-h+=`<div class="item"><div class="icon">${iconFor(x.cat)}</div><div style="flex:1"><div class="itemName">${x.cat}</div><div class="itemSub">${x.notes||x.type} • ${x.time}</div></div><div class="itemAmt">${x.type==='Income'?x.amount.toLocaleString():'-'+x.amount.toLocaleString()}</div><span onclick="delItem('${x.id}')" style="color:#ccc;font-size:14px;padding:0 4px">✕</span></div>`;
+h+=`<div class="item"><div class="icon">${iconFor(x.cat)}</div><div style="flex:1"><div class="itemName">${x.cat}</div><div class="itemSub">${x.notes||x.type} • ${x.time}</div></div><div class="itemAmt">${x.type==='Income'?x.amount.toLocaleString():'-'+x.amount.toLocaleString()}</div></div>`;
 });
 document.getElementById('list').innerHTML=h;
 document.getElementById('empty').style.display=todayItems.length?'none':'block';
-document.getElementById('repInc').textContent='₱'+inc.toLocaleString();
-document.getElementById('repExp').textContent='₱'+exp.toLocaleString();
-document.getElementById('repBal').textContent='₱'+(inc-exp).toLocaleString();
-document.getElementById('repMsg').textContent=inc>exp?'Oo, kumikita ka':inc===exp?'Bawi lang':'Lugi ng konti, bukas bawi';
-let m={};monthItems.forEach(x=>{let k=x.type+' - '+x.cat;m[k]=(m[k]||0)+x.amount});
-let ch='';for(let k in m){ch+=`<div class="row"><span>${k}</span><b>₱${m[k].toLocaleString()}</b></div>`}
-document.getElementById('repCat').innerHTML=ch||'Wala pa';
-let ah='';[...monthItems].reverse().forEach(x=>{ah+=`<div class="row"><span>${x.date} - ${x.cat}</span><b>${x.type==='Income'?'+':'-'}₱${x.amount.toLocaleString()}</b></div>`});
-document.getElementById('repAll').innerHTML=ah||'Wala pa';
-let byDay={};
-monthItems.forEach(x=>{if(!byDay[x.date])byDay[x.date]={inc:0,exp:0};if(x.type==='Income')byDay[x.date].inc+=x.amount;else byDay[x.date].exp+=x.amount;});
-let maxVal=0;for(let d in byDay){maxVal=Math.max(maxVal,byDay[d].inc,byDay[d].exp)}
-let bh='';
-for(let d in byDay){
-let incW=maxVal?Math.round(byDay[d].inc/maxVal*100):0;
-let expW=maxVal?Math.round(byDay[d].exp/maxVal*100):0;
-bh+=`<div style="margin-bottom:12px"><div style="font-style:italic;font-weight:900;font-size:13px">${d}</div><div class="barRow"><span class="barLabel">Income</span><div class="barTrack"><div class="barInc" style="width:${incW}%"></div></div><span class="barVal">${byDay[d].inc.toLocaleString()}</span></div><div class="barRow"><span class="barLabel">Expenses</span><div class="barTrack"><div class="barExp" style="width:${expW}%"></div></div><span class="barVal">${byDay[d].exp.toLocaleString()}</span></div></div>`;
-}
-document.getElementById('dailyBars').innerHTML=bh||'<span style="font-style:italic;color:#888">Wala pang data</span>';
-let catMap={};monthItems.forEach(x=>{catMap[x.cat]=(catMap[x.cat]||0)+x.amount});
-let catH='';for(let c in catMap){catH+=`<div class="catRow"><span>${c}</span><b>₱${catMap[c].toLocaleString()}</b></div>`}
-document.getElementById('catBars').innerHTML=catH||'Wala pa';
-let days=Object.keys(byDay).length;
-let winDays=Object.values(byDay).filter(v=>v.inc>v.exp).length;
-document.getElementById('chartSummary').textContent=`Sa ${days} araw na may record, ${winDays} araw kang kumita. Income ₱${inc.toLocaleString()}, Expenses ₱${exp.toLocaleString()}, Balance ₱${(inc-exp).toLocaleString()}.`;
-}
-function showTab(tab){
-document.getElementById('pageHome').classList.toggle('hidden',tab!=='home');
-document.getElementById('pageCharts').classList.toggle('hidden',tab!=='charts');
-document.getElementById('pageReports').classList.toggle('hidden',tab!=='reports');
-document.getElementById('btnHome').classList.toggle('active',tab==='home');
-document.getElementById('btnCharts').classList.toggle('active',tab==='charts');
-document.getElementById('btnReports').classList.toggle('active',tab==='reports');
 }
 function openAdd(){document.getElementById('addModal').classList.add('open');setTimeout(()=>document.getElementById('amount').focus(),100)}
 function closeAdd(){document.getElementById('addModal').classList.remove('open')}
-function setType(t){curType=t;document.getElementById('btnIncome').classList.toggle('active',t==='Income');document.getElementById('btnExpense').classList.toggle('active',t==='Expenses')}
+function setType(t){curType=t;document.getElementById('btnIncome').classList.toggle('active',t==='Income');document.getElementById('btnExpense').classList.toggle('active',t==='Expenses');updateDropdown()}
 function saveAdd(){
 let a=Number(document.getElementById('amount').value);if(!a){alert('Lagay ka magkano');return}
 let now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));
@@ -159,8 +110,7 @@ let obj={id:Date.now().toString(),day:todayStr(),date:fmt(now),time:now.toLocale
 items.push(obj);localStorage.setItem('money_tracker',JSON.stringify(items));
 document.getElementById('amount').value='';document.getElementById('notes').value='';closeAdd();render();
 }
-function delItem(id){if(!confirm('Delete?'))return;items=items.filter(x=>x.id!==id);localStorage.setItem('money_tracker',JSON.stringify(items));render();}
-render();
+updateDropdown();render();
 </script>
 </body>
 </html>
