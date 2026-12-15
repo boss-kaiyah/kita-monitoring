@@ -22,9 +22,8 @@ header{background:#fff;border-bottom:1px solid #dadce0;padding:12px;position:sti
 .filterRow2 select,.filterRow2 input{flex:1;padding:9px;border:1px solid #dadce0;border-radius:6px;font-size:13px;background:#fff;outline:none}
 .filterInfo{font-size:12px;color:#5f6368;padding:0 12px 8px}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{border:1px solid #dadce0;padding:10px 8px;text-align:left}
+th,td{border:1px solid #dadce0;padding:10px 8px;text-align:left;vertical-align:middle}
 th{background:#f0f4f9;font-weight:700;color:#444}
-td{vertical-align:middle}
 tr:nth-child(even) td{background:#f8f9fa}
 .amt{text-align:right;font-weight:700}
 .empty{text-align:center;color:#999;padding:30px 0;font-size:13px}
@@ -34,12 +33,17 @@ tr:nth-child(even) td{background:#f8f9fa}
 .drawer{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;z-index:100}.drawer.open{display:block}.drawerBox{width:260px;height:100%;background:#fff;border-right:1px solid #dadce0;padding:16px}.drawerBox h2{margin:0}.drawerBox p{margin:4px 0 0;color:#777;font-size:13px}.menuItem{padding:13px 10px;border:1px solid #dadce0;margin-top:10px;font-weight:700;cursor:pointer}
 .hidden{display:none}
 .box{border:1px solid #dadce0;padding:14px;margin:12px}
+.uploadBox{border:1px dashed #999;padding:12px;text-align:center;margin-top:10px;border-radius:6px;background:#f8f9fa}
+.uploadBox input{border:0;padding:0}
+.thumb{width:54px;height:54px;object-fit:cover;border:1px solid #dadce0;border-radius:6px}
+.pageTitle{padding:14px 12px 0;font-size:20px;font-weight:700}
+.pageSub{padding:4px 12px 0;font-size:13px;color:#777}
 </style>
 </head>
 <body>
 <header>
-<div class="headRow"><button class="menuBtn" onclick="openMenu()">☰</button><h1>Kita Monitoring</h1><span style="width:36px"></span></div>
-<div class="summary">
+<div class="headRow"><button class="menuBtn" onclick="openMenu()">☰</button><h1 id="pageTitle">Kita Monitoring</h1><span style="width:36px"></span></div>
+<div class="summary" id="homeSummary">
 <div class="sumBox"><small>Expenses</small><b id="monthExp">0</b></div>
 <div class="sumBox"><small>Income</small><b id="monthInc">0</b></div>
 <div class="sumBox"><small>Balance</small><b id="monthBal">0</b></div>
@@ -57,15 +61,8 @@ tr:nth-child(even) td{background:#f8f9fa}
 <div id="pageHome">
 <div class="sheetTitle"><span id="todayLabel">Dec 15 Tuesday</span><span id="todaySummary">Expenses: 0 Income: 0</span></div>
 <div class="filterBox">
-<div class="filterRow">
-<button id="fAll" class="active" onclick="setFilterType('All')">All</button>
-<button id="fInc" onclick="setFilterType('Income')">Income +</button>
-<button id="fExp" onclick="setFilterType('Expenses')">Expenses -</button>
-</div>
-<div class="filterRow2">
-<select id="filterCat" onchange="render()"><option value="All">All Category</option><option>Delivery</option><option>Salary</option><option>Sideline</option><option>Bunos</option><option>Gasolina</option><option>Pagkain</option><option>Commission</option><option>Bills</option><option>Load</option><option>Others</option><option>Lalamove Delivery</option><option>MC Taxi</option><option>Social</option></select>
-<input type="text" id="filterSearch" placeholder="🔍 Search..." oninput="render()">
-</div>
+<div class="filterRow"><button id="fAll" class="active" onclick="setFilterType('All')">All</button><button id="fInc" onclick="setFilterType('Income')">Income +</button><button id="fExp" onclick="setFilterType('Expenses')">Expenses -</button></div>
+<div class="filterRow2"><select id="filterCat" onchange="render()"><option value="All">All Category</option><option>Delivery</option><option>Salary</option><option>Sideline</option><option>Bunos</option><option>Gasolina</option><option>Pagkain</option><option>Commission</option><option>Bills</option><option>Load</option><option>Others</option><option>Lalamove Delivery</option><option>MC Taxi</option><option>Social</option></select><input type="text" id="filterSearch" placeholder="🔍 Search..." oninput="render()"></div>
 </div>
 <div class="filterInfo" id="filterInfo"></div>
 <table><thead><tr><th style="width:70px">Date</th><th>Category</th><th>Notes</th><th style="width:90px;text-align:right">Amount</th></tr></thead><tbody id="list"></tbody></table>
@@ -73,23 +70,24 @@ tr:nth-child(even) td{background:#f8f9fa}
 </div>
 
 <div id="pageMaint" class="hidden">
-<div class="box"><h3 style="margin:0">🏍️ Motorcycle Maintenance</h3>
-<input type="text" id="maintTitle" placeholder="Ex: Change oil" style="width:100%;padding:11px;border:1px solid #dadce0;border-radius:6px;margin-top:10px">
-<input type="number" id="maintAmount" placeholder="Magkano?" style="width:100%;padding:11px;border:1px solid #dadce0;border-radius:6px;margin-top:8px">
-<input type="text" id="maintNotes" placeholder="Shop / Notes" style="width:100%;padding:11px;border:1px solid #dadce0;border-radius:6px;margin-top:8px">
+<div class="pageTitle">🏍️ Motorcycle Maintenance</div><div class="pageSub">Motor lang dito, walang ibang kasama.</div>
+<div class="box">
+<input type="text" id="maintTitle" placeholder="Ex: Change oil">
+<input type="number" id="maintAmount" placeholder="Magkano?">
+<input type="text" id="maintNotes" placeholder="Shop / Notes">
+<div class="uploadBox"><b>🧾 Upload Resibo</b><div style="font-size:12px;color:#777;margin:4px 0">Picture ng resibo, optional lang</div><input type="file" id="maintFile" accept="image/*" onchange="previewReceipt(this)"><div id="receiptPreview" style="margin-top:8px"></div></div>
 <button class="saveBtn" onclick="addMaint()">+ Add Maintenance</button></div>
 <div class="box"><div style="display:flex;justify-content:space-between"><span>Total Maintenance</span><b id="maintTotal">₱0</b></div><div style="display:flex;justify-content:space-between;margin-top:8px"><span>Bilang</span><b id="maintCount">0</b></div></div>
-<table><thead><tr><th>Date</th><th>Title</th><th>Notes</th><th style="text-align:right">Amount</th></tr></thead><tbody id="maintList"></tbody></table>
+<table><thead><tr><th>Date</th><th>Title</th><th>Notes</th><th>Resibo</th><th style="text-align:right">Amount</th></tr></thead><tbody id="maintList"></tbody></table>
 </div>
 
 <div id="pageNotes" class="hidden">
-<div class="box"><h3 style="margin:0">📝 Notes</h3>
-<textarea id="noteText" rows="3" placeholder="Ex: Bukas change oil..."></textarea>
-<button class="saveBtn" onclick="addNote()">+ Add Note</button></div>
+<div class="pageTitle">📝 Notes</div><div class="pageSub">Notes lang dito, walang ibang kasama.</div>
+<div class="box"><textarea id="noteText" rows="3" placeholder="Ex: Bukas change oil, bayaran si..."></textarea><button class="saveBtn" onclick="addNote()">+ Add Note</button></div>
 <div id="notesList" style="padding:0 12px"></div>
 </div>
 
-<div class="bottom"><button onclick="openAdd()" style="background:none;border:0"><span class="plus">+</span></button></div>
+<div class="bottom" id="bottomBar"><button onclick="openAdd()" style="background:none;border:0"><span class="plus">+</span></button></div>
 
 <div id="addModal" class="modal"><div class="modal-box">
 <h2>Add Transaction</h2>
@@ -107,6 +105,7 @@ let maint=JSON.parse(localStorage.getItem('maint_list')||'[]');
 let notes=JSON.parse(localStorage.getItem('notes_list')||'[]');
 let curType='Income';
 let filterType='All';
+let receiptData='';
 let incomeCats=['Delivery','Salary','Sideline','Bunos','Others'];
 let expenseCats=['Gasolina','Pagkain','Commission','Bills','Load','Others'];
 function updateDropdown(){let sel=document.getElementById('catSelect');let cats=curType==='Income'?incomeCats:expenseCats;sel.innerHTML=cats.map(c=>`<option>${c}</option>`).join('')}
@@ -115,8 +114,24 @@ function todayStr(){let d=new Date(new Date().toLocaleString('en-US',{timeZone:'
 function todayLabel(){let d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));let days=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];return d.toLocaleString('en-PH',{timeZone:'Asia/Manila',month:'short',day:'numeric'})+' '+days[d.getDay()]}
 function openMenu(){document.getElementById('drawer').classList.add('open')}
 function closeMenu(){document.getElementById('drawer').classList.remove('open')}
-function goPage(p){closeMenu();document.getElementById('pageHome').classList.toggle('hidden',p!=='home');document.getElementById('pageMaint').classList.toggle('hidden',p!=='maint');document.getElementById('pageNotes').classList.toggle('hidden',p!=='notes');window.scrollTo(0,0)}
+function goPage(p){
+closeMenu();
+document.getElementById('pageHome').classList.toggle('hidden',p!=='home');
+document.getElementById('pageMaint').classList.toggle('hidden',p!=='maint');
+document.getElementById('pageNotes').classList.toggle('hidden',p!=='notes');
+document.getElementById('homeSummary').style.display=p==='home'?'flex':'none';
+document.getElementById('bottomBar').style.display=p==='home'?'flex':'none';
+document.body.style.paddingBottom=p==='home'?'90px':'20px';
+document.getElementById('pageTitle').textContent=p==='home'?'Kita Monitoring':p==='maint'?'Motorcycle':p==='notes'?'Notes':'Kita Monitoring';
+window.scrollTo(0,0);
+}
 function setFilterType(t){filterType=t;document.getElementById('fAll').classList.toggle('active',t==='All');document.getElementById('fInc').classList.toggle('active',t==='Income');document.getElementById('fExp').classList.toggle('active',t==='Expenses');render()}
+function previewReceipt(input){
+if(!input.files||!input.files[0]){receiptData='';document.getElementById('receiptPreview').innerHTML='';return}
+let reader=new FileReader();
+reader.onload=function(e){receiptData=e.target.result;document.getElementById('receiptPreview').innerHTML=`<img src="${receiptData}" style="width:100px;height:100px;object-fit:cover;border:1px solid #ddd;border-radius:8px"><div style="font-size:12px;color:green">✓ Resibo naka-attach na</div>`};
+reader.readAsDataURL(input.files[0]);
+}
 function render(){
 let now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));
 let month=now.getMonth(), year=now.getFullYear();
@@ -150,8 +165,10 @@ h+=`<tr><td>${x.date}<br><span style="font-size:11px;color:#777">${x.time}</span
 document.getElementById('list').innerHTML=h;
 document.getElementById('empty').style.display=filtered.length?'none':'block';
 let mt=maint.reduce((a,b)=>a+Number(b.amount),0);document.getElementById('maintTotal').textContent='₱'+mt.toLocaleString();document.getElementById('maintCount').textContent=maint.length;
-let mh='';[...maint].reverse().forEach(m=>{mh+=`<tr><td>${m.date}</td><td>${m.title}</td><td>${m.notes||'-'}</td><td class="amt">-₱${Number(m.amount).toLocaleString()}</td></tr>`});
-document.getElementById('maintList').innerHTML=mh||'<tr><td colspan="4">Wala pa</td></tr>';
+let mh='';[...maint].reverse().forEach(m=>{
+let rec=m.receipt?`<a href="${m.receipt}" target="_blank"><img src="${m.receipt}" class="thumb"></a>`:'-';
+mh+=`<tr><td>${m.date}</td><td>${m.title}</td><td>${m.notes||'-'}</td><td>${rec}</td><td class="amt">-₱${Number(m.amount).toLocaleString()}</td></tr>`});
+document.getElementById('maintList').innerHTML=mh||'<tr><td colspan="5">Wala pa</td></tr>';
 let nh='';[...notes].reverse().forEach(n=>{nh+=`<div style="border:1px solid #dadce0;padding:12px;margin-bottom:8px"><div style="font-size:12px;color:#777">${n.date}</div><div style="margin-top:4px">${n.text}</div></div>`});
 document.getElementById('notesList').innerHTML=nh||'<p style="color:#888;text-align:center">Wala pang notes</p>';
 }
@@ -168,8 +185,8 @@ document.getElementById('amount').value='';document.getElementById('notes').valu
 function addMaint(){
 let title=document.getElementById('maintTitle').value.trim();let amount=Number(document.getElementById('maintAmount').value);let n=document.getElementById('maintNotes').value.trim();if(!title||!amount){alert('Lagay mo title at amount');return}
 let now=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Manila'}));
-maint.push({date:fmt(now),title,amount,notes:n});localStorage.setItem('maint_list',JSON.stringify(maint));
-document.getElementById('maintTitle').value='';document.getElementById('maintAmount').value='';document.getElementById('maintNotes').value='';render();
+maint.push({date:fmt(now),title,amount,notes:n,receipt:receiptData});localStorage.setItem('maint_list',JSON.stringify(maint));
+document.getElementById('maintTitle').value='';document.getElementById('maintAmount').value='';document.getElementById('maintNotes').value='';document.getElementById('maintFile').value='';document.getElementById('receiptPreview').innerHTML='';receiptData='';render();
 }
 function addNote(){
 let txt=document.getElementById('noteText').value.trim();if(!txt){alert('Sulatan mo muna');return}
